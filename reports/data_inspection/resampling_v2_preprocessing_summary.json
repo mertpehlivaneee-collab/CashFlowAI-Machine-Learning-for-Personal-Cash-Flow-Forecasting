@@ -1,0 +1,230 @@
+{
+  "counts": {
+    "customers_by_split": {
+      "test": 750,
+      "train": 3500,
+      "validation": 750
+    },
+    "feature_rows": 469855,
+    "feature_rows_by_split": {
+      "test": 70877,
+      "train": 328369,
+      "validation": 70609
+    },
+    "panel_rows": 509855,
+    "panel_rows_by_split": {
+      "test": 76877,
+      "train": 356369,
+      "validation": 76609
+    },
+    "transaction_count": 3122607,
+    "transactions_by_split": {
+      "test": 473112,
+      "train": 2176845,
+      "validation": 472650
+    },
+    "zero_activity_weeks": 13330
+  },
+  "features": {
+    "allowed_predictors": [
+      "lag_1_net_eur",
+      "lag_2_net_eur",
+      "lag_4_net_eur",
+      "lag_8_net_eur",
+      "rolling_2_mean_eur",
+      "rolling_4_mean_eur",
+      "rolling_8_mean_eur",
+      "rolling_8_std_eur",
+      "credit_sum_2_eur",
+      "credit_sum_4_eur",
+      "debit_sum_2_eur",
+      "debit_sum_4_eur",
+      "active_day_count_2w",
+      "active_week_count_8w",
+      "origin_week_of_year",
+      "origin_month",
+      "target_week_of_year",
+      "target_month"
+    ],
+    "leakage_counterfactual": {
+      "changed_predictor_count": 0,
+      "changed_predictors": [],
+      "future_week_modified": 21,
+      "later_origin_lag_1_after": 999999.0,
+      "later_origin_lag_1_before": 22.0,
+      "origin_week": 20,
+      "passed": true,
+      "target_after": 999999.0,
+      "target_before": 22.0
+    },
+    "predictor_count": 18,
+    "sample_audit": {
+      "feature_ordinals": [
+        0,
+        95,
+        35524,
+        38164,
+        42861,
+        69394,
+        70333,
+        88200,
+        97977,
+        116784,
+        136550,
+        160059,
+        186174,
+        271210,
+        281616,
+        287744,
+        338775,
+        340741,
+        343476,
+        390258,
+        390844,
+        407617,
+        414202,
+        425296,
+        442843,
+        450756,
+        464966
+      ],
+      "maximum_absolute_float_difference": 0.0,
+      "method": "Python random.Random(202404).sample(range(469855), 25) plus earliest and latest origin rows",
+      "mismatch_count": 0,
+      "passed": true,
+      "sample_size": 27
+    },
+    "validation_passed": true
+  },
+  "inputs": {
+    "customers_source": "4303e9ddbf9b7c4be31590c5a33ea3b165e8ea40991dfed8881ad4964c2137dc",
+    "profile": "85576c972b01648ffea1455e6260634a3cc12b2fc3beae09e0a443cb83142d5e",
+    "sample": "5a3ed2e58a1bf5803d552268cc99b420c1ac0e11604c1b4181f0b132d2762b3f",
+    "split": "428c94f3e560723fccc8f8d4a36f86ee9a0ce5ef0120bfcf7e97851b5b64f7d4",
+    "transactions_source": "6b722066f8e21196f202934bff232ac5617d67ee0c7afccbfae8d3ad445c0e21"
+  },
+  "limitations": [
+    "All four output fingerprints matched in an independent repeated build, but byte-identical output may depend on the pinned runtime.",
+    "Atomic publication is per file, not a fully transactional multi-file commit.",
+    "Sampling and downstream evaluation use a fixed 5,000-customer subset of the eligible population.",
+    "The dataset is synthetic and customer-disjoint evaluation does not establish future-year generalization.",
+    "No model training, baseline evaluation, dashboard build or CSV conversion was performed."
+  ],
+  "monetary_reconciliation": {
+    "extracted_credit_eur": 403148993.7184751,
+    "extracted_debit_eur": 182927921.9887722,
+    "extraction_credit_difference_eur": 0.0,
+    "extraction_debit_difference_eur": 0.0,
+    "panel_credit_difference_eur": 0.0,
+    "panel_credit_eur": 403148993.7184751,
+    "panel_debit_difference_eur": 0.0,
+    "panel_debit_eur": 182927921.9887722,
+    "profile_credit_eur": 403148993.7184751,
+    "profile_debit_eur": 182927921.9887722
+  },
+  "old_outputs": {
+    "hashes_after": {
+      "data/interim/customer_week_panel.parquet": "dc7316357bb948351c1917e0b23d92fb23deb72a06c8fbd3bea66f30a5388b99",
+      "data/interim/forecasting_features.parquet": "8e0f56dfe5d8d8749842932620636f5ac4d30208c56483a505173a327a8360b9",
+      "data/interim/sample_manifest.parquet": "ca91344c32ff6a010f66f0b08c5cef49350cd15a7cdb111ddd150e4deec50d96",
+      "data/interim/sampled_customers.parquet": "4bf2faab8d4aeb2ec1601ad0e7edbfba933ecf4dcd80a42fdf37fc8bcdef6e2b",
+      "data/interim/sampled_transactions.parquet": "2f6afc4b23e6a3a0595eec1e2dbc1053a829d8daff04351b39fbc69559e2764f",
+      "data/interim/split_manifest.parquet": "84f0fcf8f16c33db5033755d3d00f1f23447d7aa81832d33161375488ed1ea35"
+    },
+    "hashes_before": {
+      "data/interim/customer_week_panel.parquet": "dc7316357bb948351c1917e0b23d92fb23deb72a06c8fbd3bea66f30a5388b99",
+      "data/interim/forecasting_features.parquet": "8e0f56dfe5d8d8749842932620636f5ac4d30208c56483a505173a327a8360b9",
+      "data/interim/sample_manifest.parquet": "ca91344c32ff6a010f66f0b08c5cef49350cd15a7cdb111ddd150e4deec50d96",
+      "data/interim/sampled_customers.parquet": "4bf2faab8d4aeb2ec1601ad0e7edbfba933ecf4dcd80a42fdf37fc8bcdef6e2b",
+      "data/interim/sampled_transactions.parquet": "2f6afc4b23e6a3a0595eec1e2dbc1053a829d8daff04351b39fbc69559e2764f",
+      "data/interim/split_manifest.parquet": "84f0fcf8f16c33db5033755d3d00f1f23447d7aa81832d33161375488ed1ea35"
+    },
+    "unchanged": true
+  },
+  "outputs": {
+    "customers": {
+      "file_name": "sampled_customers.parquet",
+      "row_count": 5000,
+      "sha256": "915dac605617ed7fdb8415419ef24bc39d68df2bf95df543fe2ca0765345a774",
+      "size_bytes": 34479
+    },
+    "features": {
+      "file_name": "forecasting_features.parquet",
+      "row_count": 469855,
+      "sha256": "bffa3941fcf54fe3688d5d9016c612f56d0da36fe46fbc9c38832031d63bddc7",
+      "size_bytes": 39989725
+    },
+    "panel": {
+      "file_name": "customer_week_panel.parquet",
+      "row_count": 509855,
+      "sha256": "f91c25fc7a3a34ffba0fe22e51f0f50a386dd8591d2eb49b4f772d5f89b4a9bc",
+      "size_bytes": 8083696
+    },
+    "transactions": {
+      "file_name": "sampled_transactions.parquet",
+      "row_count": 3122607,
+      "sha256": "af57ff6293ebeccd8a176d939e5ecab7a637f069fa6da199d73fe4b181d7a40a",
+      "size_bytes": 117705086
+    }
+  },
+  "repeatability": {
+    "customers_hash_match": true,
+    "feature_hash_match": true,
+    "panel_hash_match": true,
+    "passed": true,
+    "repeat_customers_sha256": "915dac605617ed7fdb8415419ef24bc39d68df2bf95df543fe2ca0765345a774",
+    "repeat_feature_sha256": "bffa3941fcf54fe3688d5d9016c612f56d0da36fe46fbc9c38832031d63bddc7",
+    "repeat_panel_sha256": "f91c25fc7a3a34ffba0fe22e51f0f50a386dd8591d2eb49b4f772d5f89b4a9bc",
+    "repeat_transactions_sha256": "af57ff6293ebeccd8a176d939e5ecab7a637f069fa6da199d73fe4b181d7a40a",
+    "transactions_hash_match": true
+  },
+  "runtime": {
+    "extraction_wall_seconds": 99.753033,
+    "feature_elapsed_seconds": 77.661429,
+    "panel_elapsed_seconds": 97.516539,
+    "process_lifetime_memory": {
+      "peak_working_set_bytes": 3614412800,
+      "private_usage_bytes": 1728253952,
+      "working_set_bytes": 1739751424
+    },
+    "wall_elapsed_seconds": 646.26915
+  },
+  "schema_correction": {
+    "corrected_transaction_columns": 20,
+    "feature_hash_unchanged": true,
+    "panel_hash_unchanged": true,
+    "previous_transaction_columns": 8,
+    "stage": "04F-H"
+  },
+  "schema_version": "1.0",
+  "status": "complete",
+  "tests": {
+    "command": ".venv\\Scripts\\python.exe -m pytest -q",
+    "passed": 111,
+    "result": "PASS"
+  },
+  "transaction_schema_validation": {
+    "all_20_column_values_and_row_order_exact": true,
+    "column_names_and_order_exact": true,
+    "logical_types_and_nullability_exact": true,
+    "output_column_count": 20,
+    "output_rows": 3122607,
+    "physical_and_parquet_logical_metadata_exact": true,
+    "schema_exact": true,
+    "source_column_count": 20,
+    "source_filtered_rows": 3122607
+  },
+  "validation": {
+    "all_extracted_counts_match_profiles": true,
+    "counterfactual_leakage_test_passed": true,
+    "extracted_monetary_totals_match_profiles": true,
+    "full_source_schema_and_rows_preserved": true,
+    "independent_feature_sample_passed": true,
+    "input_fingerprints_match": true,
+    "old_canonical_outputs_unchanged": true,
+    "panel_calendar_and_features_validated": true,
+    "repeated_build_passed": true,
+    "sample_5000_unique_customers": true,
+    "split_counts_exact": true
+  }
+}

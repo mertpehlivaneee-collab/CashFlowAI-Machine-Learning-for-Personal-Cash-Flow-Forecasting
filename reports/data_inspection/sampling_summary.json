@@ -1,0 +1,270 @@
+{
+  "algorithms": {
+    "partition_allocation": "Find deterministic nonnegative integer allocations with exact stratum row sums and exact 3500/750/750 column totals while minimising squared deviation from each stratum's ideal 70/15/15 allocation. Equal-cost solutions use lexicographic stratum and train/validation/test order.",
+    "partition_assignment": "Within each stratum, sort sampled customers by SHA-256('202401|partition|' + client_id), then UTF-8 client_id, and allocate in train, validation, test order.",
+    "sampling": "Recompute proportional quotas with deterministic largest-remainder apportionment. Within each stratum, sort by SHA-256('202401|sample|' + client_id), then UTF-8 client_id, and take the quota without replacement."
+  },
+  "config_sha256": "2496cde6444d5360ad694eb81e2be8fa1a099b212e31de5496e8deb7bff42533",
+  "identical_transaction_counts_spanning_tiers": [
+    {
+      "between_tiers": [
+        "low",
+        "medium"
+      ],
+      "left_tier_count": 181,
+      "right_tier_count": 63,
+      "total_eligible_at_value": 244,
+      "transaction_count": 472
+    },
+    {
+      "between_tiers": [
+        "medium",
+        "high"
+      ],
+      "left_tier_count": 87,
+      "right_tier_count": 139,
+      "total_eligible_at_value": 226,
+      "transaction_count": 736
+    }
+  ],
+  "limitations": [
+    "The sample contains 5,000 of 189,608 eligible customers and is not the complete eligible population.",
+    "Customer-disjoint splits support unseen-customer evaluation, not future-year generalization.",
+    "The transaction and profile sources are synthetic.",
+    "No transaction extraction, weekly panel, CSV conversion or model training was performed in this stage."
+  ],
+  "manifests": {
+    "sample": {
+      "file_name": "sample_manifest.parquet",
+      "sha256": "ca91344c32ff6a010f66f0b08c5cef49350cd15a7cdb111ddd150e4deec50d96"
+    },
+    "split": {
+      "file_name": "split_manifest.parquet",
+      "sha256": "84f0fcf8f16c33db5033755d3d00f1f23447d7aa81832d33161375488ed1ea35"
+    }
+  },
+  "population_eligible_count": 189608,
+  "representativeness": {
+    "active_complete_weeks": {
+      "population": {
+        "count": 189608,
+        "maximum": 104,
+        "mean": 99.3460560735834,
+        "median": 103.0,
+        "minimum": 33,
+        "p25": 100.0,
+        "p75": 104.0
+      },
+      "sample": {
+        "count": 5000,
+        "maximum": 104,
+        "mean": 99.2706,
+        "median": 103.0,
+        "minimum": 41,
+        "p25": 100.0,
+        "p75": 104.0
+      }
+    },
+    "observed_history_days": {
+      "population": {
+        "count": 189608,
+        "maximum": 728,
+        "mean": 711.1650774228935,
+        "median": 725.0,
+        "minimum": 352,
+        "p25": 722.0,
+        "p75": 727.0
+      },
+      "sample": {
+        "count": 5000,
+        "maximum": 728,
+        "mean": 710.0786,
+        "median": 725.0,
+        "minimum": 358,
+        "p25": 722.0,
+        "p75": 727.0
+      }
+    },
+    "transaction_count": {
+      "population": {
+        "count": 189608,
+        "maximum": 1781,
+        "mean": 624.0159328720307,
+        "median": 604.0,
+        "minimum": 60,
+        "p25": 401.0,
+        "p75": 829.0
+      },
+      "sample": {
+        "count": 5000,
+        "maximum": 1513,
+        "mean": 625.3906,
+        "median": 601.0,
+        "minimum": 87,
+        "p25": 406.0,
+        "p75": 830.0
+      }
+    }
+  },
+  "runtime": {
+    "peak_memory": {
+      "peak_working_set_bytes": 312750080,
+      "private_usage_bytes": 280383488,
+      "working_set_bytes": 286269440
+    },
+    "sample_manifest_bytes": 49417,
+    "split_manifest_bytes": 37182,
+    "wall_elapsed_seconds": 3.084858
+  },
+  "sample_size": 5000,
+  "sampling_config": {
+    "activity_bands": {
+      "full": [
+        104,
+        104
+      ],
+      "near_full": [
+        98,
+        103
+      ],
+      "partial": [
+        26,
+        97
+      ]
+    },
+    "config_version": "1.0",
+    "partition_rank_rule": "SHA-256('202401|partition|' + client_id)",
+    "profile_sha256": "3a02ed2ea5decfe3e32e844140ec1c5850e05271dda6fbfb2d274d19421ef894",
+    "sample_rank_rule": "SHA-256('202401|sample|' + client_id)",
+    "sample_size": 5000,
+    "seed": "202401",
+    "split_totals": {
+      "test": 750,
+      "train": 3500,
+      "validation": 750
+    },
+    "stratum_order": [
+      "low|full",
+      "low|near_full",
+      "low|partial",
+      "medium|full",
+      "medium|near_full",
+      "medium|partial",
+      "high|full",
+      "high|near_full",
+      "high|partial"
+    ]
+  },
+  "schema_version": "1.0",
+  "source_profile_sha256": "3a02ed2ea5decfe3e32e844140ec1c5850e05271dda6fbfb2d274d19421ef894",
+  "split_totals": {
+    "test": 750,
+    "train": 3500,
+    "validation": 750
+  },
+  "strata": {
+    "high|full": {
+      "population": 44877,
+      "sample": 1183,
+      "test": 177,
+      "train": 828,
+      "validation": 178
+    },
+    "high|near_full": {
+      "population": 16949,
+      "sample": 447,
+      "test": 67,
+      "train": 313,
+      "validation": 67
+    },
+    "high|partial": {
+      "population": 1376,
+      "sample": 36,
+      "test": 5,
+      "train": 26,
+      "validation": 5
+    },
+    "low|full": {
+      "population": 3836,
+      "sample": 101,
+      "test": 15,
+      "train": 71,
+      "validation": 15
+    },
+    "low|near_full": {
+      "population": 29688,
+      "sample": 783,
+      "test": 118,
+      "train": 548,
+      "validation": 117
+    },
+    "low|partial": {
+      "population": 29679,
+      "sample": 783,
+      "test": 118,
+      "train": 548,
+      "validation": 117
+    },
+    "medium|full": {
+      "population": 24444,
+      "sample": 645,
+      "test": 97,
+      "train": 451,
+      "validation": 97
+    },
+    "medium|near_full": {
+      "population": 33987,
+      "sample": 896,
+      "test": 134,
+      "train": 627,
+      "validation": 135
+    },
+    "medium|partial": {
+      "population": 4772,
+      "sample": 126,
+      "test": 19,
+      "train": 88,
+      "validation": 19
+    }
+  },
+  "validation": {
+    "checks": {
+      "all_sample_ids_exist_in_profile": true,
+      "all_sampled_customers_are_eligible": true,
+      "no_duplicate_partition_ids": true,
+      "no_duplicate_sample_ids": true,
+      "no_partition_overlap": true,
+      "partition_union_equals_sample": true,
+      "sample_size_exactly_5000": true,
+      "sample_stratum_quotas_match": true,
+      "split_manifest_has_5000_rows": true,
+      "split_size_3500_750_750": true
+    },
+    "duplicate_partition_id_count": 0,
+    "duplicate_sample_id_count": 0,
+    "overlap_counts": {
+      "train-test": 0,
+      "train-validation": 0,
+      "validation-test": 0
+    },
+    "passed": true,
+    "sample_ids_missing_from_profile": 0,
+    "sample_stratum_counts": {
+      "high|full": 1183,
+      "high|near_full": 447,
+      "high|partial": 36,
+      "low|full": 101,
+      "low|near_full": 783,
+      "low|partial": 783,
+      "medium|full": 645,
+      "medium|near_full": 896,
+      "medium|partial": 126
+    },
+    "sampled_ineligible_customer_count": 0,
+    "split_counts": {
+      "test": 750,
+      "train": 3500,
+      "validation": 750
+    }
+  }
+}

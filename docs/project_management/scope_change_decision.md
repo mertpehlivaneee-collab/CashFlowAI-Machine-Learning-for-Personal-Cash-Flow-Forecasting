@@ -11,6 +11,23 @@ existing proposal and weekly-plan documents remain historical. Any module or
 assessment approval process required after a scope change must still be
 completed by the team.
 
+## Stage 04G implementation status
+
+Preprocessing is complete under the official Volume x Frequency resampling V2
+design:
+
+- Eligible Private customers: 189,608
+- Sampled customers: 5,000
+- Fixed split: 3,500 train, 750 validation, 750 test
+- Weekly panel rows: 509,855
+- Forecasting feature rows: 469,855
+- Approved predictors: 18
+- Full transaction source schema: 20 columns
+
+Model training, baseline evaluation, dashboard implementation and final
+academic approval remain outstanding. The current model inputs are the V2
+feature and split files under `data/interim/resampling_v2/`.
+
 ## Title and research question
 
 ### Previous title
@@ -91,11 +108,20 @@ flow, subject to eligibility, history-length and data-quality checks.
 The forecasting design uses a single global panel time-series regression
 model:
 
+The official model is a single global panel time-series regression model over
+the fixed, deterministic 5,000-customer subset of the full available customer
+population. It uses customer-disjoint partitions, seed `202401`, both 2024 and
+2025 history, strict past-only predictors, and evaluation on previously unseen
+customers rather than future-year generalization. At least two simple
+forecasting baselines and one global model will use MAE and RMSE, with
+per-customer error distributions. Negative weekly net cash flow does not prove
+insufficient account balance. The reproducible forecasting pipeline and
+dashboard remain planned deliverables after model implementation.
+
 1. Build an eligible panel of Private customers with valid customer
    identifiers, complete core transaction fields and enough observed history
-   for lag construction and evaluation. The aim is to use the full available
-   customer population that meets the eligibility rules rather than a
-   hand-picked small cohort.
+   for lag construction and evaluation. The eligible population is 189,608;
+   the official modelling sample is the fixed 5,000-customer V2 sample.
 2. Define the prediction target as next-week net bank-transaction cash flow in
    EUR:
 
@@ -106,8 +132,7 @@ model:
    allowing information to be pooled across customers while retaining
    customer-level temporal histories.
 4. Partition customers into disjoint training, validation and test groups
-   using a deterministic random seed. The exact partition ratios will be
-   finalized during implementation.
+   using seed `202401` and the frozen ratio 3,500/750/750.
 5. Retain both 2024 and 2025 information within the training population,
    subject to strict past-only feature construction. A predictor may use only
    information available before the target week for the same prediction
@@ -127,33 +152,36 @@ generalization test: validation and test customers may contribute observations
 from both 2024 and 2025. A future-year claim would require a separate
 chronological holdout and must not be inferred from this design.
 
-No customer has been assigned to a modelling partition, no weekly series has
-been aggregated, no partition has been created, and no model or dashboard
-feature is implemented by this documentation task.
+The V2 customer sample, customer-disjoint partitions, weekly panel and feature
+dataset have been built and independently audited. No model, baseline result
+or dashboard feature is implemented yet.
 
 ### Data and eligibility requirements
 
-The initial modelling inputs are `customers.parquet` and
-`transactions.parquet`. Other product and balance tables are optional. They
-may be included only after documenting:
+The original model data sources are `customers.parquet` and
+`transactions.parquet`. Current model training must use the derived V2 files:
+
+- `forecasting_features.parquet`
+- `split_manifest.parquet`
+
+Other product and balance tables are optional. They may be included only after
+documenting:
 
 - The exact field and customer-level linkage.
 - Whether the information would have been available at the forecast origin.
 - How monthly or snapshot data will be aligned without future information.
 - How joins or aggregation will avoid multiplying transaction rows.
 
-The eligibility protocol must be frozen before model evaluation and must
-document:
+The frozen eligibility rule is:
 
-- Exact Private segment status and valid customer linkage.
-- Weekly coverage and minimum observed history.
-- Treatment of weeks with no transactions.
-- Minimum transaction activity needed for a stable forecast evaluation.
-- The deterministic customer-level partition assignment.
+- Exact Private segment.
+- At least 50 complete-window transactions.
+- At least 26 active complete weeks.
+- At least 180 observed calendar days from first to last transaction.
+- Activity in both 2024 and 2025.
 
-The numerical history and activity thresholds require the forthcoming weekly
-coverage analysis. They must be fixed before training and evaluation so the
-panel is not selected according to eventual model results.
+These rules yield 189,608 eligible Private customers. Eligibility thresholds
+were fixed before model evaluation and are not selected from model errors.
 
 ### Target interpretation
 
@@ -171,8 +199,7 @@ if considered later.
   level. No customer may appear in more than one partition.
 - Assignment of customers to partitions must use a documented deterministic
   seed so the split is reproducible.
-- The exact partition ratios remain an implementation decision, but the chosen
-  ratios must be frozen before model comparison.
+- The partition ratios are fixed at 3,500/750/750 before model comparison.
 - Observations from both 2024 and 2025 may appear in the training population;
   however, every per-customer prediction origin must use only preceding
   information.
@@ -249,9 +276,10 @@ The following are historical evidence and must remain unedited:
 - Existing inspection scripts whose names, comments and outputs preserve the
   original SME investigation
 
-This decision document and the README are the current scope references. A
-historical report may describe SME feasibility or SME relevance because it
-records the evidence available before the migration.
+This decision document, the README, and the V2 methodology and data dictionary
+are current references. Historical reports may describe SME feasibility or
+earlier sampling designs because they record evidence available before later
+migrations.
 
 ## Known limitations
 
@@ -262,8 +290,8 @@ records the evidence available before the migration.
 - Transaction account identifiers have no supplied account dimension.
 - Customer dates contain known inconsistencies, and transaction context fields
   contain missing values.
-- The existing Git remote repository name retains the earlier small-business
-  title because renaming remote settings is outside this task.
+- The Git remote repository rename and final Stage 04G push are pending explicit
+  team approval.
 - The original proposal and weekly plan still carry the old scope until any
   formally required replacement documents are prepared and approved.
 

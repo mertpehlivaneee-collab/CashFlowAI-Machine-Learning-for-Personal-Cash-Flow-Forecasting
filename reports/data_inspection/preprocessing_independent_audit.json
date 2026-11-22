@@ -1,0 +1,414 @@
+{
+  "audit_scope": {
+    "canonical_outputs_read_only": true,
+    "commit_or_push_performed": false,
+    "frozen_documents_modified": false,
+    "preprocessing_scripts_modified": false,
+    "source_data_modified": false
+  },
+  "audit_status": "CONDITIONAL GO",
+  "cases": {
+    "canonical_calendar": {
+      "calendar_issue_count": 0,
+      "customers_with_zero_usable_origins": 0,
+      "explicit_zero_customer_weeks": 13329,
+      "first_observed_week_maximum": 52,
+      "first_observed_week_minimum": 0,
+      "first_observed_week_mismatch_count": 0,
+      "last_week_end": "2025-12-28",
+      "observed_active_customer_weeks": 496353,
+      "panel_first_week_mismatch_count": 0,
+      "week_count": 104,
+      "week_start": "2024-01-01"
+    },
+    "deliberate_edge_cases": [
+      {
+        "case": "earliest origin with complete eight-week history",
+        "history_weeks": 8,
+        "origin_week": 7,
+        "result": "exact_match",
+        "row_ordinal": 0
+      },
+      {
+        "case": "final possible origin",
+        "origin_week": 102,
+        "result": "exact_match",
+        "row_ordinal": 95,
+        "target_week": 103
+      },
+      {
+        "case": "latest first-observed customer",
+        "history_weeks": 8,
+        "origin_week": 59,
+        "result": "exact_match",
+        "row_ordinal": 271774
+      },
+      {
+        "case": "first zero target",
+        "origin_week": 19,
+        "result": "exact_match",
+        "row_ordinal": 204,
+        "zero_target_rows": 11588
+      },
+      {
+        "case": "largest absolute target",
+        "origin_week": 66,
+        "result": "exact_match",
+        "row_ordinal": 101585,
+        "target_net_eur": 45060.77
+      },
+      {
+        "case": "largest rolling standard deviation",
+        "origin_week": 67,
+        "result": "exact_match",
+        "rolling_8_std_eur": 14791.083979695335,
+        "row_ordinal": 101586
+      }
+    ],
+    "deterministic_random_sample": {
+      "feature_row_ordinals": [
+        340741,
+        450756,
+        338775,
+        281616,
+        464966,
+        97977,
+        271210,
+        88200,
+        136550,
+        69394,
+        70333,
+        390258,
+        414202,
+        343476,
+        425296,
+        116784,
+        35524,
+        390844,
+        38164,
+        186174,
+        287744,
+        42861,
+        442843,
+        407617,
+        160059
+      ],
+      "matched_rows": 25,
+      "method": "Python random.Random(202404).sample(range(469682), 25)",
+      "sample_size": 25
+    },
+    "duplicate_id_feature_origins": {
+      "audited_origin_count": 18,
+      "exact_recomputation_mismatch_count": 0,
+      "row_and_week_ordinals": [
+        {
+          "origin_week": 21,
+          "row_ordinal": 17105
+        },
+        {
+          "origin_week": 76,
+          "row_ordinal": 51642
+        },
+        {
+          "origin_week": 17,
+          "row_ordinal": 108155
+        },
+        {
+          "origin_week": 15,
+          "row_ordinal": 159224
+        },
+        {
+          "origin_week": 10,
+          "row_ordinal": 183421
+        },
+        {
+          "origin_week": 76,
+          "row_ordinal": 195346
+        },
+        {
+          "origin_week": 9,
+          "row_ordinal": 196908
+        },
+        {
+          "origin_week": 22,
+          "row_ordinal": 241206
+        },
+        {
+          "origin_week": 31,
+          "row_ordinal": 260200
+        },
+        {
+          "origin_week": 15,
+          "row_ordinal": 260664
+        },
+        {
+          "origin_week": 99,
+          "row_ordinal": 268033
+        },
+        {
+          "origin_week": 32,
+          "row_ordinal": 289874
+        },
+        {
+          "origin_week": 70,
+          "row_ordinal": 293347
+        },
+        {
+          "origin_week": 83,
+          "row_ordinal": 306465
+        },
+        {
+          "origin_week": 21,
+          "row_ordinal": 352654
+        },
+        {
+          "origin_week": 35,
+          "row_ordinal": 357851
+        },
+        {
+          "origin_week": 10,
+          "row_ordinal": 435203
+        },
+        {
+          "origin_week": 50,
+          "row_ordinal": 462026
+        }
+      ]
+    },
+    "leakage_counterfactual": {
+      "changed_predictor_count_at_origin_20": 0,
+      "counterfactual_future_value": 999999.0,
+      "later_origin_21_lag_1_after": 999999.0,
+      "later_origin_21_lag_1_before": 22.0,
+      "origin_week": 20,
+      "predictor_count": 18,
+      "target_before": 22.0,
+      "target_changed_to": 999999.0,
+      "test_method": "In-memory synthetic 104-week panel; mutate week 21 and recompute features."
+    },
+    "robustness_ad_hoc": {
+      "duplicate_customer_origin_rows_rejected_by_contiguous_check": true,
+      "duplicate_split_same_assignment_accepted": true,
+      "incorrect_week_date_accepted_when_metadata_hash_updated": true,
+      "missing_customer_week_rejected": true,
+      "nonfinite_source_amount_accepted": true,
+      "nonfinite_source_panel_credit_total": "NaN"
+    }
+  },
+  "exact_observed_counts": {
+    "features": {
+      "customers_by_split": {
+        "test": 750,
+        "train": 3500,
+        "validation": 750
+      },
+      "history_week_maximum": 103,
+      "history_week_minimum": 8,
+      "origin_week_maximum": 102,
+      "origin_week_minimum": 7,
+      "rows": 469682,
+      "rows_by_split": {
+        "test": 70733,
+        "train": 328351,
+        "validation": 70598
+      },
+      "unique_customers": 5000,
+      "unique_customer_origin_keys": 469682
+    },
+    "panel": {
+      "active_rows": 496353,
+      "customers_by_split": {
+        "test": 750,
+        "train": 3500,
+        "validation": 750
+      },
+      "rows": 509682,
+      "rows_by_split": {
+        "test": 76733,
+        "train": 356351,
+        "validation": 76598
+      },
+      "unique_customer_week_keys": 509682,
+      "unique_customers": 5000,
+      "zero_activity_rows": 13329
+    },
+    "split_manifest": {
+      "customers_by_split": {
+        "test": 750,
+        "train": 3500,
+        "validation": 750
+      },
+      "duplicate_customer_rows": 0,
+      "rows": 5000,
+      "unique_customers": 5000
+    },
+    "transactions": {
+      "invalid_direction_count": 0,
+      "maximum_amount_eur": 45073.84,
+      "maximum_booking_date": "2025-12-28",
+      "minimum_amount_eur": 0.06,
+      "minimum_booking_date": "2024-01-01",
+      "nonfinite_amount_count": 0,
+      "nonpositive_amount_count": 0,
+      "null_count_all_retained_columns": 0,
+      "rows": 3126953
+    },
+    "usable_feature_origins_per_customer": {
+      "maximum": 96,
+      "mean": 93.9364,
+      "minimum": 44,
+      "total": 469682,
+      "zero_origin_customers": 0
+    }
+  },
+  "findings": [
+    {
+      "id": "R-01",
+      "recommendation": "Require exactly 5,000 split rows, 5,000 unique customers, and no conflicting split assignments.",
+      "severity": "major",
+      "status": "FAIL",
+      "summary": "A duplicate row for the same customer and split is accepted because split rows are collapsed into a dictionary before uniqueness is checked."
+    },
+    {
+      "id": "R-02",
+      "recommendation": "Reject null, blank, zero, negative, non-finite, and unsupported-direction transaction values before aggregation.",
+      "severity": "major",
+      "status": "FAIL",
+      "summary": "A temporary fixture containing a NaN amount was accepted and produced a non-finite panel total."
+    },
+    {
+      "id": "R-03",
+      "recommendation": "Validate week_start is Monday, week_end is Sunday, week_end equals week_start plus six days, and both dates agree with week_index.",
+      "severity": "major",
+      "status": "FAIL",
+      "summary": "An altered week_start was accepted by feature construction after the corresponding metadata fingerprint was updated."
+    },
+    {
+      "id": "R-04",
+      "recommendation": "Rename validation.split_customer_counts to split_row_counts or populate it with unique customer counts.",
+      "severity": "minor",
+      "status": "FAIL",
+      "summary": "validation.split_customer_counts contains feature row counts rather than feature customer counts."
+    },
+    {
+      "id": "R-05",
+      "recommendation": "Use atomic writes for companion JSON/Markdown files or publish a final completion marker after all outputs succeed.",
+      "severity": "minor",
+      "status": "FAIL",
+      "summary": "Parquet writes are atomic, but metadata and report writes are direct and not transactional as a complete output set."
+    },
+    {
+      "id": "R-06",
+      "recommendation": "Document that memory is process-lifetime peak working set and expand or relabel elapsed timers to cover every advertised phase.",
+      "severity": "minor",
+      "status": "FAIL",
+      "summary": "Reported elapsed intervals exclude some input, validation, and publication phases; memory is process-wide rather than phase-specific."
+    }
+  ],
+  "fingerprints": {
+    "all_match_local_files": true,
+    "feature_sha256": "8e0f56dfe5d8d8749842932620636f5ac4d30208c56483a505173a327a8360b9",
+    "input_files_match": {
+      "customer_profiles.parquet": true,
+      "sample_manifest.parquet": true,
+      "sampled_customers.parquet": true,
+      "sampled_transactions.parquet": true,
+      "split_manifest.parquet": true
+    },
+    "panel_sha256": "dc7316357bb948351c1917e0b23d92fb23deb72a06c8fbd3bea66f30a5388b99"
+  },
+  "independent_feature_recomputation": {
+    "actual_keys": 469682,
+    "duplicate_actual_rows": 0,
+    "expected_keys": 469682,
+    "field_mismatch_counts": {},
+    "missing_expected_rows": 0,
+    "no_transaction_weeks_in_period": 13329,
+    "target_rows_by_year": {
+      "2024": 214853,
+      "2025": 254829
+    },
+    "train_target_rows_by_year": {
+      "2024": 149986,
+      "2025": 178365
+    },
+    "unexpected_rows": 0,
+    "validated_all_rows": true
+  },
+  "independent_weekly_reconciliation": {
+    "activity_status_mismatch_count": 0,
+    "active_day_count_mismatch_count": 0,
+    "credit_count_mismatch_count": 0,
+    "debit_count_mismatch_count": 0,
+    "expected_transaction_count": 3126953,
+    "maximum_absolute_credit_difference_eur": 3.637978807091713e-12,
+    "maximum_absolute_debit_difference_eur": 1.818989403545857e-12,
+    "maximum_absolute_net_identity_error_eur": 0.0,
+    "money_precision": {
+      "maximum_absolute_two_decimal_rounding_difference_eur": 0.004999440001867583,
+      "values_not_exactly_equal_to_two_decimal_rounding": 4795
+    },
+    "net_identity_mismatch_count": 0,
+    "panel_credit_total_eur": 402548394.68650615,
+    "panel_debit_total_eur": 183357426.32218337,
+    "panel_net_total_eur": 219190968.36432278,
+    "panel_transaction_count": 3126953,
+    "reconciled_customer_weeks": 496353,
+    "source_credit_total_eur": 402548394.68650615,
+    "source_debit_total_eur": 183357426.32218337,
+    "transaction_count_mismatch_count": 0,
+    "transaction_count_reconciled": true,
+    "zero_row_mismatch_count": 0
+  },
+  "repeated_transaction_ids": {
+    "exact_duplicate_full_row_groups": 0,
+    "extra_occurrences_beyond_one_per_id": 30,
+    "group_size_distribution": {
+      "2": 17,
+      "6": 1,
+      "9": 1
+    },
+    "panel_duplicate_diagnostic_mismatch_count": 0,
+    "repeated_transaction_ids": 19,
+    "rows_preserved": 49
+  },
+  "reporting_accuracy": {
+    "features_split_row_counts_correct": true,
+    "markdown_uses_correct_row_counts": true,
+    "runtime_and_memory_labels_fully_accurate": false,
+    "sensitive_identifiers_published": false,
+    "validation_split_customer_counts_actually_row_counts": true,
+    "validation_split_customer_counts_observed": {
+      "test": 70733,
+      "train": 328351,
+      "validation": 70598
+    }
+  },
+  "schema_version": "1.0",
+  "stage_05_decision": {
+    "conditions": [
+      "Preserve the audited canonical feature SHA-256.",
+      "Use features.split_row_counts rather than validation.split_customer_counts for Stage 05 row counts.",
+      "Correct the three major input-validation gaps and add focused tests before any canonical preprocessing rebuild."
+    ],
+    "critical_issue_count": 0,
+    "current_canonical_outputs_numerically_valid": true,
+    "decision": "CONDITIONAL GO",
+    "major_issue_count": 3,
+    "minor_issue_count": 3
+  },
+  "status_by_audit_area": {
+    "A_customer_and_split_integrity": "PASS",
+    "B_weekly_aggregation": "PASS",
+    "C_feature_correctness": "PASS",
+    "D_leakage_audit": "PASS",
+    "E_robustness": "FAIL",
+    "F_reporting_accuracy": "FAIL"
+  },
+  "test_execution": {
+    "command": ".venv\\Scripts\\python.exe -m pytest -q",
+    "duration_seconds": 4.21,
+    "passed": 65,
+    "result": "PASS"
+  }
+}

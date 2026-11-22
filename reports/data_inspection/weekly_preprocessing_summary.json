@@ -1,0 +1,417 @@
+{
+  "features": {
+    "allowed_model_predictors": [
+      "lag_1_net_eur",
+      "lag_2_net_eur",
+      "lag_4_net_eur",
+      "lag_8_net_eur",
+      "rolling_2_mean_eur",
+      "rolling_4_mean_eur",
+      "rolling_8_mean_eur",
+      "rolling_8_std_eur",
+      "credit_sum_2_eur",
+      "credit_sum_4_eur",
+      "debit_sum_2_eur",
+      "debit_sum_4_eur",
+      "active_day_count_2w",
+      "active_week_count_8w",
+      "origin_week_of_year",
+      "origin_month",
+      "target_week_of_year",
+      "target_month"
+    ],
+    "file_name": "forecasting_features.parquet",
+    "non_predictor_columns": [
+      "client_id",
+      "split",
+      "origin_week_index",
+      "origin_week_start",
+      "origin_week_end",
+      "target_week_index",
+      "target_week_start",
+      "target_week_end",
+      "history_week_count",
+      "target_credit_eur",
+      "target_debit_eur",
+      "target_net_eur"
+    ],
+    "row_count": 469682,
+    "schema": [
+      {
+        "name": "client_id",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "name": "split",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "name": "origin_week_index",
+        "nullable": false,
+        "type": "int16"
+      },
+      {
+        "name": "origin_week_start",
+        "nullable": false,
+        "type": "date32[day]"
+      },
+      {
+        "name": "origin_week_end",
+        "nullable": false,
+        "type": "date32[day]"
+      },
+      {
+        "name": "target_week_index",
+        "nullable": false,
+        "type": "int16"
+      },
+      {
+        "name": "target_week_start",
+        "nullable": false,
+        "type": "date32[day]"
+      },
+      {
+        "name": "target_week_end",
+        "nullable": false,
+        "type": "date32[day]"
+      },
+      {
+        "name": "history_week_count",
+        "nullable": false,
+        "type": "int16"
+      },
+      {
+        "name": "lag_1_net_eur",
+        "nullable": false,
+        "type": "double"
+      },
+      {
+        "name": "lag_2_net_eur",
+        "nullable": false,
+        "type": "double"
+      },
+      {
+        "name": "lag_4_net_eur",
+        "nullable": false,
+        "type": "double"
+      },
+      {
+        "name": "lag_8_net_eur",
+        "nullable": false,
+        "type": "double"
+      },
+      {
+        "name": "rolling_2_mean_eur",
+        "nullable": false,
+        "type": "double"
+      },
+      {
+        "name": "rolling_4_mean_eur",
+        "nullable": false,
+        "type": "double"
+      },
+      {
+        "name": "rolling_8_mean_eur",
+        "nullable": false,
+        "type": "double"
+      },
+      {
+        "name": "rolling_8_std_eur",
+        "nullable": false,
+        "type": "double"
+      },
+      {
+        "name": "credit_sum_2_eur",
+        "nullable": false,
+        "type": "double"
+      },
+      {
+        "name": "credit_sum_4_eur",
+        "nullable": false,
+        "type": "double"
+      },
+      {
+        "name": "debit_sum_2_eur",
+        "nullable": false,
+        "type": "double"
+      },
+      {
+        "name": "debit_sum_4_eur",
+        "nullable": false,
+        "type": "double"
+      },
+      {
+        "name": "active_day_count_2w",
+        "nullable": false,
+        "type": "int16"
+      },
+      {
+        "name": "active_week_count_8w",
+        "nullable": false,
+        "type": "int16"
+      },
+      {
+        "name": "origin_week_of_year",
+        "nullable": false,
+        "type": "int16"
+      },
+      {
+        "name": "origin_month",
+        "nullable": false,
+        "type": "int16"
+      },
+      {
+        "name": "target_week_of_year",
+        "nullable": false,
+        "type": "int16"
+      },
+      {
+        "name": "target_month",
+        "nullable": false,
+        "type": "int16"
+      },
+      {
+        "name": "target_credit_eur",
+        "nullable": false,
+        "type": "double"
+      },
+      {
+        "name": "target_debit_eur",
+        "nullable": false,
+        "type": "double"
+      },
+      {
+        "name": "target_net_eur",
+        "nullable": false,
+        "type": "double"
+      }
+    ],
+    "sha256": "8e0f56dfe5d8d8749842932620636f5ac4d30208c56483a505173a327a8360b9",
+    "size_bytes": 39982638,
+    "split_row_counts": {
+      "test": 70733,
+      "train": 328351,
+      "validation": 70598
+    },
+    "target_distribution": {
+      "count": 469682,
+      "maximum": 45060.77,
+      "mean": 437.15318104743994,
+      "median": -53.61,
+      "minimum": -10571.36,
+      "p25": -302.72749999999996,
+      "p75": 537.6575,
+      "p95": 3684.063999999994
+    }
+  },
+  "input_fingerprints": {
+    "customer_profiles.parquet": "3a02ed2ea5decfe3e32e844140ec1c5850e05271dda6fbfb2d274d19421ef894",
+    "sample_manifest.parquet": "ca91344c32ff6a010f66f0b08c5cef49350cd15a7cdb111ddd150e4deec50d96",
+    "sampled_customers.parquet": "4bf2faab8d4aeb2ec1601ad0e7edbfba933ecf4dcd80a42fdf37fc8bcdef6e2b",
+    "sampled_transactions.parquet": "2f6afc4b23e6a3a0595eec1e2dbc1053a829d8daff04351b39fbc69559e2764f",
+    "split_manifest.parquet": "84f0fcf8f16c33db5033755d3d00f1f23447d7aa81832d33161375488ed1ea35"
+  },
+  "limitations": [
+    "The analysis covers the fixed 5,000-customer sample, not the full eligible population.",
+    "Customer-disjoint evaluation does not establish future-year generalization.",
+    "The source dataset is synthetic.",
+    "No models, baselines, dashboard features or CSV exports were created."
+  ],
+  "panel_build": {
+    "active_week_count": 496353,
+    "duplicate_id_diagnostics": {
+      "exact_duplicate_full_row_groups": 0,
+      "extra_id_occurrences": 30,
+      "group_size_distribution": {
+        "2": 17,
+        "6": 1,
+        "9": 1
+      },
+      "repeated_transaction_ids": 19,
+      "rows_in_repeated_id_groups": 49,
+      "rows_preserved": true
+    },
+    "input_fingerprints": {
+      "customer_profiles.parquet": "3a02ed2ea5decfe3e32e844140ec1c5850e05271dda6fbfb2d274d19421ef894",
+      "sample_manifest.parquet": "ca91344c32ff6a010f66f0b08c5cef49350cd15a7cdb111ddd150e4deec50d96",
+      "sampled_customers.parquet": "4bf2faab8d4aeb2ec1601ad0e7edbfba933ecf4dcd80a42fdf37fc8bcdef6e2b",
+      "sampled_transactions.parquet": "2f6afc4b23e6a3a0595eec1e2dbc1053a829d8daff04351b39fbc69559e2764f",
+      "split_manifest.parquet": "84f0fcf8f16c33db5033755d3d00f1f23447d7aa81832d33161375488ed1ea35"
+    },
+    "monetary_reconciliation": {
+      "credit_difference_eur": 0.0,
+      "debit_difference_eur": 0.0,
+      "source_credit_total_eur": 402548394.68650615,
+      "source_debit_total_eur": 183357426.32218337,
+      "tolerance_eur": 0.00040254839468650616
+    },
+    "panel": {
+      "file_name": "customer_week_panel.parquet",
+      "row_count": 509682,
+      "schema": [
+        {
+          "name": "client_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "split",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "week_index",
+          "nullable": false,
+          "type": "int16"
+        },
+        {
+          "name": "week_start",
+          "nullable": false,
+          "type": "date32[day]"
+        },
+        {
+          "name": "week_end",
+          "nullable": false,
+          "type": "date32[day]"
+        },
+        {
+          "name": "weekly_credit_eur",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "name": "weekly_debit_eur",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "name": "weekly_net_eur",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "name": "transaction_count",
+          "nullable": false,
+          "type": "int32"
+        },
+        {
+          "name": "credit_transaction_count",
+          "nullable": false,
+          "type": "int32"
+        },
+        {
+          "name": "debit_transaction_count",
+          "nullable": false,
+          "type": "int32"
+        },
+        {
+          "name": "active_day_count",
+          "nullable": false,
+          "type": "uint8"
+        },
+        {
+          "name": "activity_status",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "duplicate_txn_id_row_count",
+          "nullable": false,
+          "type": "int32"
+        },
+        {
+          "name": "duplicate_txn_id_group_count",
+          "nullable": false,
+          "type": "int32"
+        },
+        {
+          "name": "has_duplicate_txn_id",
+          "nullable": false,
+          "type": "bool"
+        }
+      ],
+      "sha256": "dc7316357bb948351c1917e0b23d92fb23deb72a06c8fbd3bea66f30a5388b99",
+      "size_bytes": 8085220
+    },
+    "panel_rows_by_split": {
+      "test": 76733,
+      "train": 356351,
+      "validation": 76598
+    },
+    "runtime": {
+      "elapsed_seconds": 94.278025,
+      "peak_memory": {
+        "peak_working_set_bytes": 1666609152,
+        "private_usage_bytes": 1862201344,
+        "working_set_bytes": 1646678016
+      }
+    },
+    "schema_version": "1.0",
+    "split_customer_counts": {
+      "test": 750,
+      "train": 3500,
+      "validation": 750
+    },
+    "transaction_count": 3126953,
+    "weekly_credit_total_eur": 402548394.68650615,
+    "weekly_debit_total_eur": 183357426.32218337,
+    "weekly_net_total_eur": 219190968.36432278,
+    "zero_activity_week_count": 13329
+  },
+  "runtime": {
+    "elapsed_seconds": 22.237671,
+    "peak_memory": {
+      "peak_working_set_bytes": 2300592128,
+      "private_usage_bytes": 1747361792,
+      "working_set_bytes": 1726885888
+    }
+  },
+  "schema_version": "1.0",
+  "validation": {
+    "allowed_model_predictors": [
+      "lag_1_net_eur",
+      "lag_2_net_eur",
+      "lag_4_net_eur",
+      "lag_8_net_eur",
+      "rolling_2_mean_eur",
+      "rolling_4_mean_eur",
+      "rolling_8_mean_eur",
+      "rolling_8_std_eur",
+      "credit_sum_2_eur",
+      "credit_sum_4_eur",
+      "debit_sum_2_eur",
+      "debit_sum_4_eur",
+      "active_day_count_2w",
+      "active_week_count_8w",
+      "origin_week_of_year",
+      "origin_month",
+      "target_week_of_year",
+      "target_month"
+    ],
+    "complete_history_only": true,
+    "feature_row_count": 469682,
+    "non_predictor_columns": [
+      "client_id",
+      "split",
+      "origin_week_index",
+      "origin_week_start",
+      "origin_week_end",
+      "target_week_index",
+      "target_week_start",
+      "target_week_end",
+      "history_week_count",
+      "target_credit_eur",
+      "target_debit_eur",
+      "target_net_eur"
+    ],
+    "required_model_values_complete": true,
+    "split_customer_counts": {
+      "test": 70733,
+      "train": 328351,
+      "validation": 70598
+    },
+    "target_week_alignment": true
+  }
+}

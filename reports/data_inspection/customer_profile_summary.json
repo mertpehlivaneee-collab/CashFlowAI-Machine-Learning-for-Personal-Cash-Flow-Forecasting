@@ -1,0 +1,219 @@
+{
+  "config": {
+    "batch_size": 131072,
+    "config_version": "1.0",
+    "eligibility": {
+      "active_2024": true,
+      "active_2025": true,
+      "minimum_active_weeks": 26,
+      "minimum_history_days": 180,
+      "minimum_transactions": 50
+    },
+    "sample_size": 5000,
+    "seed": "202401",
+    "week_start": "Monday",
+    "window_end_exclusive": "2025-12-29",
+    "window_start": "2024-01-01"
+  },
+  "config_sha256": "25891a9c52cd3fd0ec327e34f2fa511060f4c3199c45e4ab0cb09b66449edb24",
+  "customer_segment_counts": {
+    "Private": 200000
+  },
+  "customer_source_row_count": 200000,
+  "eligible_count_difference": 0,
+  "git_commit": "36223a5423e221add04cf86b508bba290cf76537",
+  "limitations": [
+    "Profiles use transactions from 2024-01-01 through 2025-12-28 only.",
+    "The partial 2025-12-29 to 2025-12-31 tail is excluded from every profile metric.",
+    "No customer sample, partition assignment, weekly panel or model was created.",
+    "Exact transaction-ID uniqueness remains a separate preprocessing requirement and was not scanned in this stage."
+  ],
+  "previous_eligible_estimate": 189608,
+  "profile": {
+    "file_name": "customer_profiles.parquet",
+    "row_count": 200000,
+    "schema": [
+      {
+        "name": "client_id",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "name": "segment",
+        "nullable": false,
+        "type": "string"
+      },
+      {
+        "name": "transaction_count",
+        "nullable": false,
+        "type": "int64"
+      },
+      {
+        "name": "active_complete_weeks",
+        "nullable": false,
+        "type": "int16"
+      },
+      {
+        "name": "first_transaction_date",
+        "nullable": true,
+        "type": "date32[day]"
+      },
+      {
+        "name": "last_transaction_date",
+        "nullable": true,
+        "type": "date32[day]"
+      },
+      {
+        "name": "observed_history_days",
+        "nullable": true,
+        "type": "int16"
+      },
+      {
+        "name": "active_2024",
+        "nullable": false,
+        "type": "bool"
+      },
+      {
+        "name": "active_2025",
+        "nullable": false,
+        "type": "bool"
+      },
+      {
+        "name": "eligible",
+        "nullable": false,
+        "type": "bool"
+      }
+    ],
+    "sha256": "3a02ed2ea5decfe3e32e844140ec1c5850e05271dda6fbfb2d274d19421ef894",
+    "size_bytes": 2221293
+  },
+  "schema_version": "1.0",
+  "source_files": {
+    "customers": {
+      "file_name": "customers.parquet",
+      "last_write_time_utc": "2026-04-12T13:05:56+00:00",
+      "sha256": "4303e9ddbf9b7c4be31590c5a33ea3b165e8ea40991dfed8881ad4964c2137dc",
+      "size_bytes": 4227635
+    },
+    "transactions": {
+      "file_name": "transactions.parquet",
+      "last_write_time_utc": "2026-04-12T13:06:19+00:00",
+      "sha256": "6b722066f8e21196f202934bff232ac5617d67ee0c7afccbfae8d3ad445c0e21",
+      "size_bytes": 3347559295
+    }
+  },
+  "stratification": {
+    "active_week_distribution": {
+      "count": 189608,
+      "maximum": 104,
+      "mean": 99.3460560735834,
+      "median": 103.0,
+      "minimum": 33,
+      "p05": 80.0,
+      "p25": 100.0,
+      "p75": 104.0,
+      "p90": 104.0,
+      "p95": 104.0,
+      "p99": 104.0
+    },
+    "activity_bands": {
+      "full": 73157,
+      "near_full": 80624,
+      "partial": 35827
+    },
+    "all_nonempty_allocations_positive": true,
+    "design_ready": true,
+    "eligible_customer_count": 189608,
+    "empty_strata": [],
+    "identical_counts_spanning_tiers": [
+      {
+        "between_tiers": [
+          "low",
+          "medium"
+        ],
+        "left_tier_count": 181,
+        "right_tier_count": 63,
+        "total_eligible_at_value": 244,
+        "transaction_count": 472
+      },
+      {
+        "between_tiers": [
+          "medium",
+          "high"
+        ],
+        "left_tier_count": 87,
+        "right_tier_count": 139,
+        "total_eligible_at_value": 226,
+        "transaction_count": 736
+      }
+    ],
+    "proposed_5000_allocation": {
+      "high|full": 1183,
+      "high|near_full": 447,
+      "high|partial": 36,
+      "low|full": 101,
+      "low|near_full": 783,
+      "low|partial": 783,
+      "medium|full": 645,
+      "medium|near_full": 896,
+      "medium|partial": 126
+    },
+    "sampling_target": 5000,
+    "sampling_target_possible": true,
+    "small_strata_under_100": [],
+    "stratum_counts": {
+      "high|full": 44877,
+      "high|near_full": 16949,
+      "high|partial": 1376,
+      "low|full": 3836,
+      "low|near_full": 29688,
+      "low|partial": 29679,
+      "medium|full": 24444,
+      "medium|near_full": 33987,
+      "medium|partial": 4772
+    },
+    "transaction_count_distribution": {
+      "count": 189608,
+      "maximum": 1781,
+      "mean": 624.0159328720307,
+      "median": 604.0,
+      "minimum": 60,
+      "p05": 207.0,
+      "p25": 401.0,
+      "p75": 829.0,
+      "p90": 1004.0,
+      "p95": 1098.0,
+      "p99": 1290.0
+    },
+    "transaction_tiers": {
+      "high": {
+        "customer_count": 63202,
+        "maximum_transaction_count": 1781,
+        "minimum_transaction_count": 736
+      },
+      "low": {
+        "customer_count": 63203,
+        "maximum_transaction_count": 472,
+        "minimum_transaction_count": 60
+      },
+      "medium": {
+        "customer_count": 63203,
+        "maximum_transaction_count": 736,
+        "minimum_transaction_count": 472
+      }
+    }
+  },
+  "validation": {
+    "customer_day_groups_processed": 88799176,
+    "nonpositive_amount_rows": 0,
+    "null_amount_rows": 0,
+    "null_booking_date_rows": 0,
+    "null_customer_reference_rows": 0,
+    "orphan_customer_reference_rows": 0,
+    "rows_after_window": 708047,
+    "rows_before_window": 0,
+    "rows_scanned": 120926662,
+    "unsupported_direction_rows": 0,
+    "valid_in_window_rows": 120218615
+  }
+}
