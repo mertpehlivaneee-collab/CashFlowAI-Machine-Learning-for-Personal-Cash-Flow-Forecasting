@@ -290,8 +290,9 @@ migrations.
 - Transaction account identifiers have no supplied account dimension.
 - Customer dates contain known inconsistencies, and transaction context fields
   contain missing values.
-- The Git remote repository rename and final Stage 04G push are pending explicit
-  team approval.
+- The GitHub repository was renamed to
+  `CashFlowAI-Machine-Learning-for-Personal-Cash-Flow-Forecasting`, and the
+  Stage 04G implementation commit was pushed successfully.
 - The original proposal and weekly plan still carry the old scope until any
   formally required replacement documents are prepared and approved.
 

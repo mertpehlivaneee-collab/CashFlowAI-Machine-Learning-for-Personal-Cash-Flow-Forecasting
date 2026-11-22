@@ -137,11 +137,6 @@ HANDOVER_FILES = (
         "03_Documentation/Project_Status_and_Roadmap.md",
         "Plain-English project report",
     ),
-    (
-        "reports/audits/stage_04g_closure.md",
-        "03_Documentation/Stage_04G_Closure_Audit.md",
-        "Final Stage 04G PASS/FAIL closure checklist",
-    ),
 )
 
 

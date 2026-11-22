@@ -30,6 +30,9 @@ does not prove an insufficient account balance.
 Model training and model evaluation have **not** been completed. Stage 04G
 closes preprocessing and prepares the reviewed model-ready feature dataset.
 
+GitHub repository:
+`https://github.com/mertpehlivaneee-collab/CashFlowAI-Machine-Learning-for-Personal-Cash-Flow-Forecasting`
+
 ## Active documentation
 
 - [V2 methodology](docs/data/resampling_v2_methodology.md)

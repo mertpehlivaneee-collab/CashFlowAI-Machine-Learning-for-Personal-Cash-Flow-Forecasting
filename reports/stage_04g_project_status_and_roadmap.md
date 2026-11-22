@@ -254,9 +254,14 @@ Current monetary totals:
 
 ## 15. What remains
 
+Completed after the main preprocessing build:
+
+- GitHub repository rename to
+  `CashFlowAI-Machine-Learning-for-Personal-Cash-Flow-Forecasting`
+- Main Stage 04G commit pushed to `main`
+
 Not yet completed:
 
-- Final GitHub repository rename and push
 - Baseline model implementation
 - Global LightGBM model training
 - Validation and test evaluation
@@ -341,7 +346,8 @@ Before any model run, verify the SHA-256 values in `SHA256SUMS`.
 
 ## Current recommendation
 
-Preprocessing is ready for independent Stage 04G closure after the GitHub
-operations are approved and completed.
+Preprocessing, local handover generation, repository rename, and the main
+GitHub commit are complete. The final closure record is the remaining
+documentation step.
 
-Model implementation can begin only after that approval and final closure.
+Model implementation can begin after the final closure record is checked in.
