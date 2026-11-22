@@ -116,19 +116,20 @@ Repository:
 - Branch: `main`
 - Pre-Stage-04G remote commit: `36223a5423e221add04cf86b508bba290cf76537`
 - Main Stage 04G commit: `b1367d34bc9e28bbb95e0a225d893654439f7609`
+- Closure-documentation commit: `d9fd9d223b2a12777e4d1ba9f13e76c7638165d2`
 - Push: normal non-force push, successful
 - Repository rename: successful
 - Authenticated account: `mertpehlivaneee-collab`
 - Repository permission: Administrator
 
-The remote `main` branch points to the Stage 04G implementation commit before
-the final closure-documentation commit.
+The remote `main` branch points to the closure-documentation commit before the
+final consistency-refresh commit.
 
 The remote tree contains no Parquet, archive, virtual-environment or extracted
 source-data files. Only directory placeholders under `data/` are tracked.
 
-This closure report and final status wording are committed in the immediate
-follow-up documentation commit.
+This final status refresh is committed in the immediate follow-up documentation
+commit.
 
 ## Downloads handover
 
@@ -139,7 +140,7 @@ Destination:
 Final inventory:
 
 - Files: 26
-- Total size: 173,619,249 bytes
+- Total size: 173,619,036 bytes
 - Model inputs: forecasting features and split manifest
 - Reference data: panel, transactions, customers, sample and profile
 - Documentation: README, methodology, data dictionary, audits and PDF
@@ -150,21 +151,22 @@ Verification:
 - All 24 manifest payload entries match their recorded size and hash.
 - Every line in `SHA256SUMS` matches the copied file.
 - PDF exists and begins with `%PDF`.
-- PDF size: 161,951 bytes.
+- PDF size: 161,818 bytes.
 - Raw 3.35 GB transaction source is absent.
 - Historical correction snapshot is absent.
 
 Checksum-file fingerprints:
 
 - `handover_manifest.json`:
-  `f00db5366a9ce8bafedc3eecceff30e4de81a23f0227b994f061e0f01c2f00eb`
+  `21c7fa830af91a2a34ac01187c769f775ce1308cc81ea3ba737ca998040bb57d`
 - `SHA256SUMS`:
-  `5989e3d4d565a90b0458370b2373434d27f75bf099b47c981b9fcce08870d3f2`
+  `ed98a853fd23556553063af71198b58941f37c818392483ae7f186bb538a2602`
 
 Earlier handover builds were preserved as:
 
 - `CashFlowAI_Handover_version_20261123_001`
 - `CashFlowAI_Handover_version_20261123_002`
+- `CashFlowAI_Handover_version_20261123_003`
 
 ## Protected artifacts
 

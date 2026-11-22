@@ -346,8 +346,7 @@ Before any model run, verify the SHA-256 values in `SHA256SUMS`.
 
 ## Current recommendation
 
-Preprocessing, local handover generation, repository rename, and the main
-GitHub commit are complete. The final closure record is the remaining
-documentation step.
+Preprocessing, handover generation, repository rename, GitHub pushes, and the
+Stage 04G closure record are complete.
 
-Model implementation can begin after the final closure record is checked in.
+Model implementation can begin in Stage 05.
