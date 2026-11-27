@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -308,7 +309,10 @@ def run_audit() -> dict:
         text=True,
     )
     checks["test_suite"] = completed_tests.returncode == 0
-    evidence["test_output"] = completed_tests.stdout.strip().splitlines()[-1]
+    test_summary = completed_tests.stdout.strip().splitlines()[-1]
+    evidence["test_output"] = re.sub(
+        r"\s+in\s+\d+(?:\.\d+)?s$", "", test_summary
+    )
 
     checks = {name: bool(passed) for name, passed in checks.items()}
     failed = [name for name, passed in checks.items() if not passed]

@@ -98,7 +98,7 @@
       "true_negative": 10519,
       "true_positive": 40071
     },
-    "test_output": "126 passed in 29.20s",
+    "test_output": "126 passed",
     "test_prediction_rows": {
       "baseline_persistence": 70877,
       "baseline_rolling_2": 70877,

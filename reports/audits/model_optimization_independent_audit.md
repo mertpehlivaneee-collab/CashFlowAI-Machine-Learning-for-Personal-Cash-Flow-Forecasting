@@ -44,7 +44,7 @@ This is automated independent verification, not a human academic review.
 - Strongest validation baseline test MAE: 889.070322 EUR
 - Maximum validation-metric recomputation difference: 0.000e+00
 - Maximum test-metric recomputation difference: 0.000e+00
-- Test-suite result: `126 passed in 29.20s`
+- Test-suite result: `126 passed`
 
 ## Limitations
 
