@@ -130,14 +130,14 @@
       "status": "PASS"
     },
     {
-      "evidence": "Source-only commit and normal push remain to be performed.",
+      "evidence": "Commit 9d7e9a6 was pushed normally to origin/main; this closure document is included in the final Git checkpoint.",
       "name": "github_synchronization",
-      "status": "PENDING"
+      "status": "PASS"
     },
     {
-      "evidence": "Final staged-file and secret review remains to be performed.",
+      "evidence": "The staged-file review found no raw data, archive, virtual environment, artifact store, token or private key.",
       "name": "dataset_secret_exclusion",
-      "status": "PENDING"
+      "status": "PASS"
     }
   ],
   "project_title": "CashFlowAI: Machine Learning for Personal Cash-Flow Forecasting",

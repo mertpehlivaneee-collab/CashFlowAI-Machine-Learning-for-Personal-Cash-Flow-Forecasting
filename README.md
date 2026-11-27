@@ -341,7 +341,6 @@ The modeling/evaluation pipeline is:
 
 ## Remaining work
 
-- Final consolidated remote push, if not already synchronized
 - Team completion of manual dashboard acceptance
 - Student confirmation of team number and contribution percentages
 - Student-authored reflective reports

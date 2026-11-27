@@ -38,8 +38,8 @@ complete. This is not a claim that academic submission is complete.
 | --- | --- | --- |
 | Staged final delivery | PASS | The Python application rendered all five pages from a copied staging package |
 | Delivery checksums | PASS | Payload files were verified against both manifest and SHA256SUMS |
-| Git synchronization | PENDING | Final source/documentation commit and normal push are required |
-| Dataset and secret exclusion | PENDING | Final staged-file review is required before push |
+| Git synchronization | PASS | Source/documentation checkpoint `9d7e9a6` was pushed normally to `origin/main`; closure documentation is included in the subsequent final Git checkpoint |
+| Dataset and secret exclusion | PASS | Staged-file review found no raw Parquet/archive, virtual environment, artifact store, delivery staging, secret token or private key |
 
 ## Human actions still required
 
