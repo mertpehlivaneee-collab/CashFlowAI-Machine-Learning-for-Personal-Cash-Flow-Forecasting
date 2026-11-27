@@ -121,4 +121,4 @@ Do not convert the complete feature table to pandas without measuring memory.
 - Zero-activity weeks: 13,330
 - Feature rows: 469,855
 - Approved predictors: 18
-- Complete test suite: 111 tests
+- Complete test suite: 126 tests

@@ -1,0 +1,124 @@
+{
+  "checks": {
+    "alert_threshold_reproduced": true,
+    "customer_split_counts": true,
+    "customer_split_isolation": true,
+    "feature_row_counts": true,
+    "five_grouped_folds": true,
+    "fixed_preprocessing_files_present": true,
+    "grouped_fold_nonempty": true,
+    "optuna_persistent_history": true,
+    "optuna_trial_budget": true,
+    "post_test_metadata_repair_documented": true,
+    "predictor_allowlist": true,
+    "selected_configuration_has_parameters": true,
+    "selected_prediction_model_reproduced": true,
+    "selection_frozen_before_test": true,
+    "test_metrics_recomputed": true,
+    "test_prediction_row_alignment": true,
+    "test_prediction_rows_complete": true,
+    "test_prediction_target_alignment": true,
+    "test_suite": true,
+    "v2_fingerprints_match": true,
+    "validation_metrics_recomputed": true
+  },
+  "evidence": {
+    "grouped_folds": [
+      {
+        "fold": 0,
+        "train_customers": 2800,
+        "train_rows": 262695,
+        "validation_customers": 700,
+        "validation_rows": 65674
+      },
+      {
+        "fold": 1,
+        "train_customers": 2800,
+        "train_rows": 262695,
+        "validation_customers": 700,
+        "validation_rows": 65674
+      },
+      {
+        "fold": 2,
+        "train_customers": 2800,
+        "train_rows": 262695,
+        "validation_customers": 700,
+        "validation_rows": 65674
+      },
+      {
+        "fold": 3,
+        "train_customers": 2800,
+        "train_rows": 262695,
+        "validation_customers": 700,
+        "validation_rows": 65674
+      },
+      {
+        "fold": 4,
+        "train_customers": 2800,
+        "train_rows": 262696,
+        "validation_customers": 700,
+        "validation_rows": 65673
+      }
+    ],
+    "max_test_metric_difference": 0.0,
+    "max_validation_metric_difference": 0.0,
+    "optuna_completed": 24,
+    "optuna_trials": 64,
+    "post_test_metadata_repair": {
+      "current_selection_file_sha256": "b4dd4b2749f1d613ec22c8d51abe2422e11b8a72b63e3cc050b9c26a2e1e5827",
+      "disclosure": "After the test-unlock checkpoint, model_selection_decision.json was edited to complete metadata about the already frozen candidate, including hyperparameters, best iteration, and the canonical model path. The selected candidate, target model, prediction files, threshold, interval configuration, and reported test results did not change. Filesystem timestamps support the disclosed order but cannot independently prove that no undocumented test access occurred before this repair.",
+      "original_selection_file_sha256": "7dd673e5c6812a453a7f731a93ba8b6de3921dcb3f1e369a53061eb25bd8b651",
+      "test_result_changed": false
+    },
+    "selected_candidate": "lgb_calibrated_raw",
+    "selected_candidate_test_mae": 730.996528326225,
+    "selected_candidate_validation_mae": 738.4800768284589,
+    "split_customer_counts": {
+      "test": 750,
+      "train": 3500,
+      "validation": 750
+    },
+    "split_row_counts": {
+      "test": 70877,
+      "train": 328369,
+      "validation": 70609
+    },
+    "strongest_baseline_test_mae": 889.0703215990798,
+    "strongest_validation_baseline": "baseline_zero",
+    "test_alert_metrics": {
+      "actual_negative_prevalence": 0.6062897696008578,
+      "alert_prevalence": 0.8106579003061642,
+      "f1": 0.7979965946091269,
+      "false_negative": 2901,
+      "false_negative_rate": 0.06750907567718514,
+      "false_positive": 17386,
+      "false_positive_rate": 0.6230424655079735,
+      "precision": 0.697408496788903,
+      "recall": 0.9324909243228149,
+      "true_negative": 10519,
+      "true_positive": 40071
+    },
+    "test_output": "126 passed in 29.20s",
+    "test_prediction_rows": {
+      "baseline_persistence": 70877,
+      "baseline_rolling_2": 70877,
+      "baseline_rolling_4": 70877,
+      "baseline_rolling_8": 70877,
+      "baseline_zero": 70877,
+      "ensemble_lgb_baseline": 70877,
+      "lgb_calibrated_raw": 70877,
+      "lgb_untuned_reference": 70877,
+      "ridge_linear": 70877
+    },
+    "v2_fingerprints": {
+      "customer_week_panel.parquet": "f91c25fc7a3a34ffba0fe22e51f0f50a386dd8591d2eb49b4f772d5f89b4a9bc",
+      "forecasting_features.parquet": "bffa3941fcf54fe3688d5d9016c612f56d0da36fe46fbc9c38832031d63bddc7",
+      "preprocessing_completion_manifest.json": "396fa0b8d9392696021ee4d563b9744a4a7a2f4777173b46e1a7de21deac6dce",
+      "split_manifest.parquet": "428c94f3e560723fccc8f8d4a36f86ee9a0ce5ef0120bfcf7e97851b5b64f7d4"
+    }
+  },
+  "failed_checks": [],
+  "note": "Automated independent verification, not a substitute for human academic review.",
+  "schema_version": "1.0",
+  "status": "PASS"
+}

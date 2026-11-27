@@ -41,4 +41,4 @@ def test_active_docs_mark_old_specs_as_historical() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     assert "retained as historical evidence" in readme
     assert "V2 document is current" in readme
-    assert "Model training and model evaluation have **not** been completed" in readme
+    assert "Model training and test evaluation are complete locally" in readme

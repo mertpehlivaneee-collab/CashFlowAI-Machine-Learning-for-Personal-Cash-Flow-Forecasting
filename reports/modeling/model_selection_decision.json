@@ -1,0 +1,102 @@
+{
+  "alert_configuration": {
+    "natural_zero_threshold_validation_metrics": {
+      "actual_negative_prevalence": 0.6057443102154116,
+      "alert_prevalence": 0.6581313996799275,
+      "f1": 0.7736130254031219,
+      "false_negative": 8252,
+      "false_negative_rate": 0.19293446494119848,
+      "false_positive": 11951,
+      "false_positive_rate": 0.4293052661829154,
+      "precision": 0.7428233268775554,
+      "recall": 0.8070655350588015,
+      "true_negative": 15887,
+      "true_positive": 34519
+    },
+    "optimized_threshold_eur": 318.8322126999792,
+    "optimized_validation_metrics": {
+      "actual_negative_prevalence": 0.6057443102154116,
+      "alert_prevalence": 0.809995892874846,
+      "f1": 0.79402584930575,
+      "false_negative": 3084,
+      "false_negative_rate": 0.07210493091113138,
+      "false_positive": 17506,
+      "false_positive_rate": 0.628852647460306,
+      "precision": 0.6939135908240519,
+      "recall": 0.9278950690888687,
+      "true_negative": 10332,
+      "true_positive": 39687
+    }
+  },
+  "chosen_candidate": "lgb_calibrated_raw",
+  "prediction_interval_configuration": {
+    "lower_residual_offset": -1121.9261126095623,
+    "method": "training out-of-fold residual quantiles",
+    "nominal_coverage": 0.9,
+    "upper_residual_offset": 2828.5931279877627
+  },
+  "prediction_interval_validation_metrics": {
+    "coverage": 0.9035958588848447,
+    "mean_width_eur": 3950.5192405973235,
+    "median_width_eur": 3950.519240597325
+  },
+  "primary_ml_reference": "lgb_full18_tuned",
+  "schema_version": "1.0",
+  "selected_configuration": {
+    "base_candidate": "lgb_full18_tuned",
+    "baseline_candidate": null,
+    "best_iteration": 999,
+    "calibration": {
+      "kind": "raw"
+    },
+    "family": "calibrated_lightgbm",
+    "features": [
+      "lag_1_net_eur",
+      "lag_2_net_eur",
+      "lag_4_net_eur",
+      "lag_8_net_eur",
+      "rolling_2_mean_eur",
+      "rolling_4_mean_eur",
+      "rolling_8_mean_eur",
+      "rolling_8_std_eur",
+      "credit_sum_2_eur",
+      "credit_sum_4_eur",
+      "debit_sum_2_eur",
+      "debit_sum_4_eur",
+      "active_day_count_2w",
+      "active_week_count_8w",
+      "origin_week_of_year",
+      "origin_month",
+      "target_week_of_year",
+      "target_month"
+    ],
+    "model_path": "artifacts/modeling/models/lgbm_full18.txt",
+    "parameters": {
+      "bagging_fraction": 0.9,
+      "bagging_freq": 1,
+      "feature_fraction": 0.75,
+      "lambda_l1": 0.0005083570795298176,
+      "lambda_l2": 0.00010581572934102237,
+      "learning_rate": 0.05633909628765564,
+      "max_bin": 255,
+      "max_depth": 7,
+      "min_child_samples": 43,
+      "min_child_weight": 0.029438011945366726,
+      "min_split_gain": 1.0348590930584677e-06,
+      "num_boost_rounds": 1000,
+      "num_leaves": 26,
+      "objective": "regression_l1"
+    },
+    "weight_baseline": null,
+    "weight_lightgbm": null
+  },
+  "selection_metric": "validation MAE with 0.1% practical tie tolerance",
+  "test_evaluated_before_selection": false,
+  "trial_objective": "regression_l1",
+  "validation_metrics": {
+    "mae": 738.4800768284589,
+    "mean_signed_error": 270.80038039342594,
+    "rmse": 1653.2870925583693,
+    "rows": 70609
+  }
+}

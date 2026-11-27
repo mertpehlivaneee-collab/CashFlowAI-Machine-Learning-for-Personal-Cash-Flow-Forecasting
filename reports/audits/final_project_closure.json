@@ -1,0 +1,147 @@
+{
+  "academic_submission_status": "HUMAN_ACTION_REQUIRED",
+  "automated_test_suite": {
+    "passed": 126,
+    "status": "PASS"
+  },
+  "caveats": [
+    "The data are synthetic.",
+    "Evaluation is customer-disjoint rather than future-year or production validation.",
+    "The sample and eligibility rules are retrospective.",
+    "Negative net cash flow is not an account-balance or credit-risk prediction.",
+    "A post-test metadata-only repair to model_selection_decision.json is disclosed; selected candidate, model, predictions and test results did not change."
+  ],
+  "human_actions": [
+    "Confirm the team number.",
+    "Confirm per-member contribution percentages.",
+    "Provide academic approval or resubmission evidence for the scope amendment.",
+    "Confirm all official Moodle and presentation dates.",
+    "Confirm institutional AI-use requirements.",
+    "Author each student's genuine reflective report.",
+    "Complete the manual dashboard acceptance checklist.",
+    "Review and rehearse the presentation.",
+    "Submit approved files to Moodle.",
+    "Attend and participate in the viva."
+  ],
+  "items": [
+    {
+      "evidence": "V2 SHA-256 fingerprints match the frozen completion contract.",
+      "name": "frozen_preprocessing",
+      "status": "PASS"
+    },
+    {
+      "evidence": "Zero, persistence and four-week rolling-mean baselines are implemented.",
+      "name": "required_baselines",
+      "status": "PASS"
+    },
+    {
+      "evidence": "Selected global LightGBM model and native model fingerprint exist.",
+      "name": "lightgbm_model",
+      "status": "PASS"
+    },
+    {
+      "evidence": "Selection and unlock records precede test evaluation; the disclosed metadata-only repair is included in the independent audit.",
+      "name": "validation_only_selection",
+      "status": "PASS"
+    },
+    {
+      "evidence": "The frozen test protocol produced 70,877 rows for 750 customers.",
+      "name": "final_test_protocol",
+      "status": "PASS"
+    },
+    {
+      "evidence": "Independent audit metric differences are zero.",
+      "name": "metric_reproduction",
+      "status": "PASS"
+    },
+    {
+      "evidence": "Nine candidate prediction files each contain 70,877 aligned test rows.",
+      "name": "prediction_artifacts",
+      "status": "PASS"
+    },
+    {
+      "evidence": "Gain/split importance and SHAP sample pass the documented additivity tolerance.",
+      "name": "explainability",
+      "status": "PASS"
+    },
+    {
+      "evidence": "Automated Streamlit startup, navigation and numerical consistency tests pass.",
+      "name": "dashboard_automated",
+      "status": "PASS"
+    },
+    {
+      "evidence": "The checklist is prepared but human review is not asserted.",
+      "name": "dashboard_manual_acceptance",
+      "status": "HUMAN ACTION REQUIRED"
+    },
+    {
+      "evidence": "126 tests passed.",
+      "name": "full_test_suite",
+      "status": "PASS"
+    },
+    {
+      "evidence": "Python 3.14.9 and pip check report no broken requirements.",
+      "name": "dependency_environment",
+      "status": "PASS"
+    },
+    {
+      "evidence": "Reports use actual saved metrics and disclose unsuccessful optimization results.",
+      "name": "reports",
+      "status": "PASS"
+    },
+    {
+      "evidence": "Sources are cited or explicitly marked for final student style checking.",
+      "name": "references",
+      "status": "PASS"
+    },
+    {
+      "evidence": "The updated proposal has 818 extracted words.",
+      "name": "proposal_word_limit",
+      "status": "PASS"
+    },
+    {
+      "evidence": "A 14-slide PowerPoint and PDF, speaker notes, demo script and viva guide exist.",
+      "name": "presentation_files",
+      "status": "PASS"
+    },
+    {
+      "evidence": "Reflection templates exist; personal accounts must be student-authored.",
+      "name": "reflection_templates",
+      "status": "PASS"
+    },
+    {
+      "evidence": "Contribution percentages and team identity cannot be inferred from Git.",
+      "name": "contribution_evidence",
+      "status": "HUMAN ACTION REQUIRED"
+    },
+    {
+      "evidence": "Ethics, privacy, synthetic-data limits, legal uncertainty, social impact and cost are discussed.",
+      "name": "ethical_social_legal_economic",
+      "status": "PASS"
+    },
+    {
+      "evidence": "The copied staging application rendered all five pages and payload checksums matched.",
+      "name": "downloads_delivery",
+      "status": "PASS"
+    },
+    {
+      "evidence": "Payload files were verified against both handover_manifest.json and SHA256SUMS.",
+      "name": "delivery_checksums",
+      "status": "PASS"
+    },
+    {
+      "evidence": "Source-only commit and normal push remain to be performed.",
+      "name": "github_synchronization",
+      "status": "PENDING"
+    },
+    {
+      "evidence": "Final staged-file and secret review remains to be performed.",
+      "name": "dataset_secret_exclusion",
+      "status": "PENDING"
+    }
+  ],
+  "project_title": "CashFlowAI: Machine Learning for Personal Cash-Flow Forecasting",
+  "research_question": "How accurately can machine-learning models forecast the next week's net bank-transaction cash flow for individual banking customers compared with simple forecasting methods?",
+  "schema_version": "1.0",
+  "technical_closure_status": "PASS"
+}

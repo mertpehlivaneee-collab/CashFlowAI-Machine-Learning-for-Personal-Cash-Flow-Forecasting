@@ -1,0 +1,105 @@
+{
+  "baselines": {
+    "persistence": "Use lag_1_net_eur.",
+    "rolling_2": "Optimized baseline using rolling_2_mean_eur.",
+    "rolling_4": "Use rolling_4_mean_eur.",
+    "rolling_8": "Optimized baseline using rolling_8_mean_eur.",
+    "zero": "Predict 0 EUR."
+  },
+  "error_unit": "EUR",
+  "final_fit": "Original training split only; validation used for early stopping.",
+  "forbidden_predictors": [
+    "client_id",
+    "split",
+    "stratum",
+    "monetary_tier",
+    "frequency_tier",
+    "total_monetary_volume_eur",
+    "transactions_per_observed_week",
+    "target_net_eur",
+    "target_credit_eur",
+    "target_debit_eur"
+  ],
+  "grouped_cv": {
+    "folds": 5,
+    "groups": "client_id",
+    "selection_metric": "mean fold MAE",
+    "training_customers_only": true
+  },
+  "input_hashes": {
+    "customer_week_panel.parquet": "f91c25fc7a3a34ffba0fe22e51f0f50a386dd8591d2eb49b4f772d5f89b4a9bc",
+    "forecasting_features.parquet": "bffa3941fcf54fe3688d5d9016c612f56d0da36fe46fbc9c38832031d63bddc7",
+    "preprocessing_completion_manifest.json": "396fa0b8d9392696021ee4d563b9744a4a7a2f4777173b46e1a7de21deac6dce",
+    "split_manifest.parquet": "428c94f3e560723fccc8f8d4a36f86ee9a0ce5ef0120bfcf7e97851b5b64f7d4"
+  },
+  "model_selection": {
+    "primary": "lowest validation MAE",
+    "secondary": "lowest validation RMSE",
+    "test_sealed_until_decision_frozen": true,
+    "tie_breaker": "simpler candidate, then lower runtime"
+  },
+  "optuna": {
+    "broad_search_folds": 2,
+    "full_cv_candidates_per_objective": 1,
+    "objectives": [
+      "regression",
+      "regression_l1",
+      "huber",
+      "fair"
+    ],
+    "pruner": "MedianPruner",
+    "sampler_seed": 202401,
+    "timeout_seconds": 7200,
+    "trials": 64
+  },
+  "predictors": [
+    "lag_1_net_eur",
+    "lag_2_net_eur",
+    "lag_4_net_eur",
+    "lag_8_net_eur",
+    "rolling_2_mean_eur",
+    "rolling_4_mean_eur",
+    "rolling_8_mean_eur",
+    "rolling_8_std_eur",
+    "credit_sum_2_eur",
+    "credit_sum_4_eur",
+    "debit_sum_2_eur",
+    "debit_sum_4_eur",
+    "active_day_count_2w",
+    "active_week_count_8w",
+    "origin_week_of_year",
+    "origin_month",
+    "target_week_of_year",
+    "target_month"
+  ],
+  "primary_metric": "MAE",
+  "resource_limits": {
+    "cpu_threads": 8,
+    "max_optuna_seconds": 7200
+  },
+  "row_identity": [
+    "client_id",
+    "origin_week_index",
+    "target_week_index"
+  ],
+  "schema_version": "1.0",
+  "secondary_metric": "RMSE",
+  "seed": 202401,
+  "splits": {
+    "test": {
+      "customers": 750,
+      "rows": 70877
+    },
+    "train": {
+      "customers": 3500,
+      "rows": 328369
+    },
+    "validation": {
+      "customers": 750,
+      "rows": 70609
+    }
+  },
+  "target": "target_net_eur",
+  "test_protocol": "Evaluate all frozen candidates once on identical test rows.",
+  "uncertainty": "Customer-cluster bootstrap with fixed seed."
+}

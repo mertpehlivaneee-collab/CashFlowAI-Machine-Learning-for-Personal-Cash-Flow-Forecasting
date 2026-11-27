@@ -57,5 +57,8 @@ def test_requirements_are_pinned() -> None:
     requirements = (ROOT / "requirements.txt").read_text(encoding="utf-8").splitlines()
     development_requirements = (ROOT / "requirements-dev.txt").read_text(encoding="utf-8").splitlines()
 
-    assert requirements == ["pyarrow==23.0.1"]
+    assert all("==" in line for line in requirements if line.strip())
+    assert "pyarrow==23.0.1" in requirements
+    assert "lightgbm==4.7.0" in requirements
+    assert "streamlit==1.67.0" in requirements
     assert "pytest==9.0.2" in development_requirements

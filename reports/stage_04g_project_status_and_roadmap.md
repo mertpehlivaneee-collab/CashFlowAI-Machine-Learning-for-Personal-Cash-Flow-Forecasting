@@ -259,16 +259,20 @@ Completed after the main preprocessing build:
 - GitHub repository rename to
   `CashFlowAI-Machine-Learning-for-Personal-Cash-Flow-Forecasting`
 - Main Stage 04G commit pushed to `main`
+- Three reference baselines and rolling-window variants
+- 64-trial Optuna optimization across four regression objectives
+- Customer-grouped five-fold model development
+- Frozen LightGBM selection and untouched test evaluation
+- Five-page Streamlit dashboard
+- Technical report, presentation and final delivery package
 
-Not yet completed:
+Not yet completed by students:
 
-- Baseline model implementation
-- Global LightGBM model training
-- Validation and test evaluation
-- Per-customer error analysis
-- Dashboard implementation
-- Final academic report/presentation
+- Team confirmation of contribution percentages
+- Student-authored personal reflections
+- Final rehearsal and manual dashboard acceptance
 - Any formal academic approval needed after the scope change
+- Moodle upload and viva attendance
 
 ## 16. What the baselines and LightGBM will do
 
@@ -283,7 +287,10 @@ Planned baselines include:
 The global LightGBM model will learn one relationship across all training
 customers. It will use only the 18 approved features.
 
-Baselines and LightGBM will use the same validation and test customer rows.
+Baselines and LightGBM used the same validation and test customer rows. The
+selected LightGBM reached **730.997 EUR** test MAE versus **889.070 EUR** for
+the strongest validation-selected simple baseline, the zero forecast. The
+rolling-8 baseline reached **1130.410 EUR**.
 
 ## 17. How accuracy will be evaluated
 
@@ -346,7 +353,6 @@ Before any model run, verify the SHA-256 values in `SHA256SUMS`.
 
 ## Current recommendation
 
-Preprocessing, handover generation, repository rename, GitHub pushes, and the
-Stage 04G closure record are complete.
-
-Model implementation can begin in Stage 05.
+Preprocessing, model optimization, final evaluation, dashboard development,
+academic documents and repository closure are complete. Remaining items are
+human-authored academic actions.

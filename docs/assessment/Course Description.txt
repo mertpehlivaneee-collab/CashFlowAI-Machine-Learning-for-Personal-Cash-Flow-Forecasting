@@ -1,0 +1,24 @@
+Course Description
+Completion requirements
+Course Title: Artificial Intelligence Group Project
+
+Credit Points: 6 (9 ECTS )
+
+In this module, students will work in mixed-specialism groups to design, plan, and implement an AI-based project.
+
+This module will provide students with the opportunity to bring together knowledge and skills gathered throughout the study programme by conducting a project designing, implementing, evaluating and presenting an AI-based solution to a real-world problem.
+Students work in small groups, selecting and using appropriate project management methodologies and tools. The work should involve making best use of the technical and human resources available to you.
+A series of lectures by staff and guest speakers will present emerging problems of applied AI and state-of-the-art techniques for handling the issues that often arise during AI-based projects.
+
+1. Russell, S.J., Norvig, P., 2021. Artificial intelligence: a modern approach, Fourth edition. ed, Pearson series in artificial intelligence. Pearson, Hoboken.
+2. Agrawal, A., Gans, J., Goldfarb, A., 2018. Prediction machines: the simple economics of artificial intelligence. Harvard Business Review Press, Boston, Massachusetts.
+3. Dean, Jared, and Jared Dean. Big Data, Data Mining, and Machine Learning : Value Creation for Business Leaders and Practitioners, John Wiley & Sons, Incorporated, 2014. ProQuest Ebook Central, https://ebookcentral.proquest.com/lib/tsilv/detail.action?docID=1687540.
+
+1. International Journal of Data Science and Analytics -https://www.springer.com/journal/41060
+
+LO1: Demonstrate logical examination of information and coherent rationale for decisions.
+LO2: Develop modern software solutions, integrating ethical, social, legal and economic aspects.
+LO3: Design, develop, maintain, test and evaluate a novel data analytic, machine learning, and/or artificial intelligence solution and apply this to a real-world context.
+
+Elements	Element weighting (%)	Description
+Course Work	100	Project technical report (set of documents) + viva of the completed project

@@ -27,11 +27,95 @@ dashboard.
 Negative weekly net cash flow means weekly debits exceed weekly credits. It
 does not prove an insufficient account balance.
 
-Model training and model evaluation have **not** been completed. Stage 04G
-closes preprocessing and prepares the reviewed model-ready feature dataset.
+Model training and test evaluation are complete locally. The frozen V2
+preprocessing artifacts remain unchanged; model-development details and
+execution evidence are documented in the modeling reports.
 
 GitHub repository:
 `https://github.com/mertpehlivaneee-collab/CashFlowAI-Machine-Learning-for-Personal-Cash-Flow-Forecasting`
+
+## Team and portfolio status
+
+- Team number: **HUMAN CONFIRMATION REQUIRED**
+- Team members: Mekha Molly Raju, Mert Pehlivan, Rahul Ravi
+- Actual contribution percentages: **HUMAN CONFIRMATION REQUIRED**
+- Module: Artificial Intelligence Group Project (`UFCE7W-18-M`)
+- Academic year: 2026-2027
+
+AI-assisted implementation is acknowledged. Individual first-person
+reflections and verified contribution statements remain student-authored
+human actions.
+
+## Headline model result
+
+| Method | Validation MAE | Test MAE | Test RMSE |
+| --- | ---: | ---: | ---: |
+| Selected LightGBM reference | 738.48 EUR | 730.997 EUR | 1630.175 EUR |
+| Zero baseline (strongest validation baseline) | 883.97 EUR | 889.070 EUR | 1865.357 EUR |
+
+The selected validation candidate is the uncalibrated full 18-feature global
+LightGBM reference. It improves test MAE against the strongest simple
+zero baseline by approximately 17.78%. The result is a synthetic-data,
+customer-disjoint evaluation and is not evidence of future-year reliability.
+
+## Annotated portfolio table of contents
+
+| Artefact | Description | Contributor evidence |
+| --- | --- | --- |
+| [README](README.md) | Portfolio home, scope and headline results | Team |
+| [V2 methodology](docs/data/resampling_v2_methodology.md) | Frozen sampling, calendar, split and leakage contract | Technical team evidence |
+| [V2 data dictionary](docs/data/v2_data_dictionary.md) | Field definitions and model-input contract | Technical team evidence |
+| [Model pipeline](scripts/run_modeling_pipeline.py) | Baselines, grouped CV, Optuna, LightGBM, evaluation | Technical team evidence |
+| [Optimization summary](reports/modeling/optimization_summary.md) | Actual optimization and test results | Technical team evidence |
+| [Predictions and manifest](reports/modeling/deployment_manifest.json) | Canonical dashboard/evaluation source of truth | Technical team evidence |
+| [Dashboard](app.py) | Five-page local Streamlit application | Technical team evidence |
+| [Tests](tests) | Preprocessing, modeling, data contract and dashboard tests | Technical team evidence |
+| [Final technical report](reports/final/CashFlowAI_Final_Technical_Report.md) | Full project report and limitations | Human review required |
+| [Presentation](presentation/CashFlowAI_Group_Presentation.pptx) | Group presentation deck and speaker plan | Human review required |
+| [Assessment compliance](docs/assessment/assessment_compliance_matrix.md) | Rubric-to-evidence mapping | Human confirmation required |
+| [Reflection templates](docs/assessment/reflection_template.md) | Student-authored reflection prompts | Human authoring required |
+
+## Dashboard
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+The application loads saved predictions and model manifests only. It does not
+retrain a model or require the 3.35 GB original transaction file.
+
+Screenshots:
+
+- `reports/figures/dashboard/overview.png`
+- `reports/figures/dashboard/customer_forecast.png`
+- `reports/figures/dashboard/model_performance.png`
+- `reports/figures/dashboard/model_explainability.png`
+- `reports/figures/dashboard/about_and_methodology.png`
+
+## Final handover
+
+The single final package is published at:
+
+`C:\Users\user4\Downloads\CashFlowAI_Final_Delivery`
+
+The files most often needed are:
+
+| Need | File in final delivery |
+| --- | --- |
+| Prepared global model dataset | `02_Model_Inputs/forecasting_features.parquet` |
+| Precomputed fixed split | `02_Model_Inputs/split_manifest.parquet` |
+| Weekly reference panel | `02_Model_Inputs/customer_week_panel.parquet` |
+| Selected trained LightGBM | `03_Trained_Model/lgbm_full18.txt` |
+| Predictions and metrics | `04_Results/` |
+| Final report | `05_Academic_Documents/CashFlowAI_Final_Technical_Report.pdf` |
+| Presentation | `06_Presentation/CashFlowAI_Group_Presentation.pdf` |
+| Launch script | `01_Application/run_dashboard.ps1` |
+| Integrity evidence | `08_Checksums/SHA256SUMS` and `handover_manifest.json` |
+
+For training or retraining, use `forecasting_features.parquet`. The
+`sampled_transactions.parquet` file is the corrected reference extract and is
+not itself the prepared model table. The original 3.35 GB source transaction
+file is not included.
 
 ## Active documentation
 
@@ -249,15 +333,20 @@ It expects the Stage 04E profile and manifests under
 extracts transactions, builds the weekly panel and features, runs validation,
 and writes the completion manifest last.
 
+The modeling/evaluation pipeline is:
+
+```powershell
+.\.venv\Scripts\python.exe -B scripts\run_modeling_pipeline.py --skip-optuna
+```
+
 ## Remaining work
 
-- Independent final Stage 04G closure audit
-- Baseline implementation
-- Global LightGBM training
-- Validation and test evaluation using MAE and RMSE
-- Per-customer error analysis
-- Dashboard integration
-- Final academic documentation and presentation
+- Final consolidated remote push, if not already synchronized
+- Team completion of manual dashboard acceptance
+- Student confirmation of team number and contribution percentages
+- Student-authored reflective reports
+- Module-leader confirmation of scope amendment and date discrepancies
+- Final Moodle submission and viva attendance
 
 ## Limitations
 
@@ -281,5 +370,14 @@ training.
 
 - `pyarrow==23.0.1`
 - `pytest==9.0.2`
+- `lightgbm==4.7.0`
+- `optuna==5.1.0`
+- `streamlit==1.67.0`
+- `plotly==7.2.0`
+- `shap==0.54.1`
+- `python-pptx==1.0.2`
+- `python-docx==1.2.0`
 
-DuckDB and pandas are not required by the V2 pipeline.
+DuckDB is not required. pandas is used only for the bounded model feature table
+and dashboard summaries; the original raw transaction source is processed with
+PyArrow.

@@ -39,6 +39,10 @@ data/interim/*
 !data/interim/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+artifacts/
+/archive/
+/Milestones/
+*.rar
 
 # Generated large data artefacts; small sanitised reports remain trackable
 reports/**/*.csv
@@ -48,6 +52,14 @@ reports/**/*.feather
 reports/**/*.arrow
 reports/**/*.pkl
 reports/**/*.pickle
+/reports/modeling/*.csv
+!/reports/modeling/experiment_comparison.csv
+!/reports/modeling/validation_candidate_comparison.csv
+!/reports/modeling/validation_model_comparison.csv
+!/reports/modeling/grouped_cv_results.csv
+!/reports/modeling/objective_comparison.csv
+!/reports/modeling/test_metrics.csv
+!/reports/modeling/test_subgroup_metrics.csv
 
 # Full metadata dump is regenerable and intentionally kept local for review size
 /reports/data_inspection/parquet_inventory.json

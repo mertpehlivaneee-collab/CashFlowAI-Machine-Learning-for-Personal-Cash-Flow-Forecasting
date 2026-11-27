@@ -1,0 +1,17 @@
+{
+  "current_selection_file_sha256": "b4dd4b2749f1d613ec22c8d51abe2422e11b8a72b63e3cc050b9c26a2e1e5827",
+  "disclosure": "After the test-unlock checkpoint, model_selection_decision.json was edited to complete metadata about the already frozen candidate, including hyperparameters, best iteration, and the canonical model path. The selected candidate, target model, prediction files, threshold, interval configuration, and reported test results did not change. Filesystem timestamps support the disclosed order but cannot independently prove that no undocumented test access occurred before this repair.",
+  "model_fingerprint": "bacc9badb76eb0bcc46688f2b196e4fe35a878874aa57172f420b9f09d77950d",
+  "original_selection_file_sha256": "7dd673e5c6812a453a7f731a93ba8b6de3921dcb3f1e369a53061eb25bd8b651",
+  "repair_scope": [
+    "selected_configuration.parameters",
+    "selected_configuration.best_iteration",
+    "selected_configuration.model_path"
+  ],
+  "repair_status": "DISCLOSED_METADATA_ONLY",
+  "schema_version": "1.0",
+  "selected_candidate_at_test_unlock": "lgb_calibrated_raw",
+  "selected_predictions_sha256": "26036cac3f126e831101387ee98a0dfbb24b8d408f3b545cd5a7ee003915063e",
+  "selection_file": "model_selection_decision.json",
+  "test_result_changed": false
+}
