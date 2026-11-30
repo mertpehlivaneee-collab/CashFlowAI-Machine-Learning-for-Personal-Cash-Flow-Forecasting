@@ -1,0 +1,39 @@
+{
+    "model": "CatBoost",
+    "best_iteration": 1499,
+    "validation": {
+        "mae": 736.6216444478657,
+        "rmse": 1652.4445114602638,
+        "signed_error": -270.36379534178315,
+        "rows": 70609
+    },
+    "test": {
+        "mae": 729.3892223627083,
+        "rmse": 1628.7197072694084,
+        "signed_error": -280.19320555612234,
+        "rows": 70877
+    },
+    "training_seconds": 65.85,
+    "features": [
+        "origin_week_index",
+        "history_week_count",
+        "lag_1_net_eur",
+        "lag_2_net_eur",
+        "lag_4_net_eur",
+        "lag_8_net_eur",
+        "rolling_2_mean_eur",
+        "rolling_4_mean_eur",
+        "rolling_8_mean_eur",
+        "rolling_8_std_eur",
+        "credit_sum_2_eur",
+        "credit_sum_4_eur",
+        "debit_sum_2_eur",
+        "debit_sum_4_eur",
+        "active_day_count_2w",
+        "active_week_count_8w",
+        "origin_week_of_year",
+        "origin_month",
+        "target_week_of_year",
+        "target_month"
+    ]
+}

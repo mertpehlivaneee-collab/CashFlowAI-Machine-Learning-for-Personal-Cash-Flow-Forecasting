@@ -63,3 +63,6 @@ reports/**/*.pickle
 
 # Full metadata dump is regenerable and intentionally kept local for review size
 /reports/data_inspection/parquet_inventory.json
+
+# CatBoost training logs
+catboost_info/

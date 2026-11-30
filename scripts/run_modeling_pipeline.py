@@ -583,6 +583,7 @@ def _collect_validation_candidates(
             "predictors": predictors,
             "best_iteration": best_iteration,
             "runtime": elapsed,
+            "parameters": tuned_parameters,
         }
         candidates[f"lgb_{variant_name}_tuned"] = {
             "family": "lightgbm",
@@ -1844,7 +1845,7 @@ def run_pipeline(skip_optuna: bool = False) -> dict[str, Any]:
     deployment = {
         "schema_version": "1.0",
         "dataset_fingerprint": test_data.input_hashes[FEATURES_PATH.name],
-        "model_fingerprint": sha256_file(MODEL_DIR / "lgbm_full18_tuned.txt"),
+        "model_fingerprint": sha256_file(MODEL_DIR / "lgbm_full18.txt"),
         "experiment_id": "cashflowai_v2_optuna_64",
         "selection_decision": selection,
         "predictor_contract": {
