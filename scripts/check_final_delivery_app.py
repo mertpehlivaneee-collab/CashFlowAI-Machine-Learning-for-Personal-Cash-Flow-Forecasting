@@ -26,6 +26,7 @@ def check_delivery_app(delivery: Path) -> dict:
     app_path = delivery / "01_Application/app.py"
     if not app_path.is_file():
         raise FileNotFoundError(app_path)
+    os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
     os.environ["CASHFLOWAI_DELIVERY_ROOT"] = str(delivery)
     app = AppTest.from_file(app_path, default_timeout=60).run()
     results = []
