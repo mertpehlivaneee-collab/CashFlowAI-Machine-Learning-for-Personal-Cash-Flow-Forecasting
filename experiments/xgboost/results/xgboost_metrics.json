@@ -1,0 +1,39 @@
+{
+    "model": "XGBoost",
+    "best_iteration": 646,
+    "validation": {
+        "mae": 818.1220983621505,
+        "rmse": 1604.9673753793456,
+        "signed_error": 7.568080613178973,
+        "rows": 70609
+    },
+    "test": {
+        "mae": 814.1963004473027,
+        "rmse": 1581.1365720799463,
+        "signed_error": -0.7015165365519664,
+        "rows": 70877
+    },
+    "training_seconds": 11.66,
+    "features": [
+        "origin_week_index",
+        "history_week_count",
+        "lag_1_net_eur",
+        "lag_2_net_eur",
+        "lag_4_net_eur",
+        "lag_8_net_eur",
+        "rolling_2_mean_eur",
+        "rolling_4_mean_eur",
+        "rolling_8_mean_eur",
+        "rolling_8_std_eur",
+        "credit_sum_2_eur",
+        "credit_sum_4_eur",
+        "debit_sum_2_eur",
+        "debit_sum_4_eur",
+        "active_day_count_2w",
+        "active_week_count_8w",
+        "origin_week_of_year",
+        "origin_month",
+        "target_week_of_year",
+        "target_month"
+    ]
+}
