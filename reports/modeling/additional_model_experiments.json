@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "status": "EXPLORATORY",
+  "protocol": {
+    "split": "Existing frozen customer-disjoint train/validation/test partitions",
+    "target": "target_net_eur",
+    "features": 20,
+    "confirmatory": false,
+    "reason_not_confirmatory": "The test split had already been opened for the frozen primary model-selection protocol before these additional models were evaluated. Their test outcomes must not be used to replace the selected deployment model."
+  },
+  "models": {
+    "catboost": {
+      "validation": {
+        "mae_eur": 736.6216444478657,
+        "rmse_eur": 1652.4445114602638,
+        "signed_error_eur": -270.36379534178315,
+        "rows": 70609
+      },
+      "test": {
+        "mae_eur": 729.3892223627083,
+        "rmse_eur": 1628.7197072694084,
+        "signed_error_eur": -280.19320555612234,
+        "rows": 70877
+      },
+      "best_iteration": 1499,
+      "training_seconds": 65.85,
+      "model_path": "experiments/catboost/models/catboost_cashflow.cbm"
+    },
+    "xgboost": {
+      "validation": {
+        "mae_eur": 818.1220983621505,
+        "rmse_eur": 1604.9673753793456,
+        "signed_error_eur": 7.568080613178973,
+        "rows": 70609
+      },
+      "test": {
+        "mae_eur": 814.1963004473027,
+        "rmse_eur": 1581.1365720799463,
+        "signed_error_eur": -0.7015165365519664,
+        "rows": 70877
+      },
+      "best_iteration": 646,
+      "training_seconds": 11.66,
+      "model_path": "experiments/xgboost/models/xgboost_cashflow.json"
+    }
+  },
+  "primary_reference": {
+    "candidate": "lgb_calibrated_raw",
+    "validation_mae_eur": 738.4800768284589,
+    "validation_rmse_eur": 1653.2870925583693,
+    "test_mae_eur": 730.996528326225,
+    "test_rmse_eur": 1630.1747739721113
+  },
+  "findings": [
+    "CatBoost produced a slightly lower descriptive test MAE than the frozen LightGBM reference.",
+    "XGBoost produced a lower descriptive test RMSE but a higher test MAE.",
+    "The additional models use 20 features, including origin_week_index and history_week_count, rather than the primary approved 18-predictor contract.",
+    "The frozen LightGBM model remains the deployment and confirmatory model."
+  ]
+}

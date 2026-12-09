@@ -72,7 +72,7 @@
 | --- | --- | --- |
 | MO1: logical examination and coherent rationale | V2 methodology, audits, model-selection decision | PASS |
 | MO2: ethical, social, legal and economic integration | Final report, README, dashboard limitations | PASS |
-| MO3: design, development, maintenance, testing and evaluation | Source code, 126 tests, model metrics, dashboard | PASS |
+| MO3: design, development, maintenance, testing and evaluation | Source code, 139 tests, model metrics, dashboard | PASS |
 
 ## Official dates
 

@@ -28,6 +28,7 @@ from cashflowai.dashboard_data import (
     resolve_paths,
 )
 from cashflowai.metrics import mae, rmse
+from upload_backend import predict_uploaded_transactions
 
 
 st.set_page_config(
@@ -89,6 +90,22 @@ def _money(value: float) -> str:
     return f"{value:,.2f} EUR"
 
 
+def _population() -> dict:
+    """Return population metadata, with fallbacks for older manifests."""
+    manifest = _manifest()
+    population = manifest.get("population") or {}
+    predictor_contract = manifest.get("predictor_contract") or {}
+
+    return {
+        "eligible_customers": population.get("eligible_customers", 189608),
+        "sample_customers": population.get("sample_customers", 5000),
+        "approved_predictors": population.get(
+            "approved_predictors",
+            predictor_contract.get("feature_count", 18),
+        ),
+    }
+
+
 def _sidebar() -> str:
     st.sidebar.title("CashFlowAI")
     st.sidebar.caption("Personal cash-flow forecasting")
@@ -98,6 +115,7 @@ def _sidebar() -> str:
         "Model Performance",
         "Model Explainability",
         "About and Methodology",
+        "Upload Transactions",
     )
     requested = st.query_params.get("page", "Overview")
     if requested not in pages:
@@ -136,7 +154,7 @@ def overview() -> None:
     )
     st.subheader("Dataset and design")
     a, b, c = st.columns(3)
-    population = manifest["population"]
+    population = _population()
     a.metric("Eligible population", f"{population['eligible_customers']:,}")
     b.metric("Fixed sample", f"{population['sample_customers']:,}")
     c.metric("Approved predictors", str(population["approved_predictors"]))
@@ -363,7 +381,7 @@ def explainability() -> None:
 
 def about() -> None:
     manifest = _manifest()
-    population = manifest["population"]
+    population = _population()
     st.title("About and Methodology")
     st.markdown(
         f"""
@@ -404,6 +422,106 @@ Mekha Molly Raju, Mert Pehlivan, Rahul Ravi.
     )
 
 
+
+def upload_transactions() -> None:
+    st.title("Upload Transactions")
+    st.caption("Upload historical bank transactions to forecast next week's net cash flow.")
+    st.info(
+        "Upload transaction-level CSV data. This prototype aggregates transactions "
+        "into Monday-Sunday weeks and uses the saved CatBoost experiment model."
+    )
+
+    with st.expander("CSV format and requirements", expanded=True):
+        st.markdown(
+            """
+            Required columns:
+
+            - `customer_id` — customer identifier (the source field `client_id_fk` is also accepted)
+            - `book_date` — transaction date in `YYYY-MM-DD` format
+            - `amount_eur` — positive transaction amount in EUR
+            - `dc_indicator` — `C` for credit or `D` for debit
+
+            Each customer needs at least **8 complete consecutive weeks** of transaction history.
+            Weeks without transactions after the first observed week are treated as zero-activity weeks.
+            """
+        )
+        st.caption(
+            "Use synthetic or anonymised data only. Do not upload real personal banking information."
+        )
+
+    uploaded = st.file_uploader(
+        "Choose a transaction CSV file",
+        type=["csv"],
+        key="transaction_upload",
+    )
+    if uploaded is None:
+        st.write("No file uploaded yet.")
+        return
+
+    try:
+        raw = pd.read_csv(uploaded)
+        st.write(f"Uploaded **{len(raw):,} transaction rows**.")
+        with st.expander("Preview uploaded CSV"):
+            st.dataframe(raw.head(20), use_container_width=True, hide_index=True)
+
+        if st.button("Validate and forecast", type="primary", use_container_width=True):
+            with st.spinner("Validating transactions, building weekly features and running CatBoost..."):
+                results, clean, skipped = predict_uploaded_transactions(raw)
+
+            st.success(f"Forecast generated for {len(results):,} customer(s).")
+            total = results["predicted_net_cash_flow_eur"].sum()
+            avg = results["predicted_net_cash_flow_eur"].mean()
+            positive = int((results["predicted_net_cash_flow_eur"] >= 0).sum())
+
+            c1, c2, c3 = st.columns(3)
+            c1.metric("Customers forecast", f"{len(results):,}")
+            c2.metric("Total predicted net flow", f"€{total:,.2f}")
+            c3.metric("Non-negative forecasts", f"{positive:,}")
+
+            st.subheader("Customer-level forecast")
+            st.dataframe(results, use_container_width=True, hide_index=True)
+
+            fig = px.bar(
+                results.sort_values("predicted_net_cash_flow_eur"),
+                x="customer_id",
+                y="predicted_net_cash_flow_eur",
+                color="predicted_net_cash_flow_eur",
+                color_continuous_scale=["#dc6262", "#e7b45b", "#27966f"],
+                labels={
+                    "customer_id": "Customer",
+                    "predicted_net_cash_flow_eur": "Predicted net cash flow (EUR)",
+                },
+                title="Predicted net cash flow for the following week",
+            )
+            st.plotly_chart(fig, use_container_width=True)
+
+            st.download_button(
+                "Download forecast results",
+                results.to_csv(index=False).encode("utf-8"),
+                file_name="cashflowai_uploaded_forecasts.csv",
+                mime="text/csv",
+            )
+
+            if not skipped.empty:
+                st.warning(
+                    f"{len(skipped)} customer(s) were skipped because they did not "
+                    "have enough complete weekly history."
+                )
+                st.dataframe(skipped, use_container_width=True, hide_index=True)
+
+            with st.expander("Validated transaction data"):
+                st.dataframe(clean.head(30), use_container_width=True, hide_index=True)
+
+            st.warning(
+                "Research limitation: the CatBoost experiment's 20-feature input "
+                "includes calendar/history fields. This upload adapter reconstructs "
+                "those fields from the documented weekly rules. Its live-upload "
+                "predictions should be treated as experimental until feature-by-feature "
+                "parity with the training preprocessing script is tested."
+            )
+    except Exception as exc:
+        st.error(f"Upload or forecasting failed: {exc}")
+
 def main() -> None:
     page = _sidebar()
     try:
@@ -415,6 +533,8 @@ def main() -> None:
             performance()
         elif page == "Model Explainability":
             explainability()
+        elif page == "Upload Transactions":
+            upload_transactions()
         else:
             about()
     except FileNotFoundError as exc:

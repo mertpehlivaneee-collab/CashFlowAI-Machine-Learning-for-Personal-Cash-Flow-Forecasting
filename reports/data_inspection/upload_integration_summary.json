@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "status": "PASS_WITH_LIMITATIONS",
+  "source_archive": "cashflow_with_UI_handover.zip",
+  "integrated_components": [
+    "Upload Transactions dashboard page",
+    "CSV validation and weekly feature adapter",
+    "CatBoost inference integration",
+    "XGBoost experiment",
+    "CatBoost experiment",
+    "Synthetic upload sample"
+  ],
+  "sample_inference": {
+    "customers": 3,
+    "rows": 43,
+    "last_complete_week": "2024-02-19",
+    "forecast_week_start": "2024-02-26",
+    "predictions_eur": {
+      "SAMPLE001": 1217.77,
+      "SAMPLE002": -26.25,
+      "SAMPLE003": 2975.19
+    }
+  },
+  "feature_parity": {
+    "features_compared": 20,
+    "max_absolute_difference": 1.4210854715202004e-14,
+    "tolerance": 1e-09,
+    "status": "PASS"
+  },
+  "corrections": [
+    "Replaced sample standard deviation with the training pipeline's population standard deviation.",
+    "Fixed zero-filled weekly reindexing under pandas Arrow string dtypes.",
+    "Rejected non-finite transaction amounts.",
+    "Added the synthetic sample CSV that was described in the handover but absent from the ZIP."
+  ],
+  "limitations": [
+    "The CatBoost upload model uses 20 features and is exploratory rather than the frozen 18-feature LightGBM deployment contract.",
+    "CatBoost was evaluated after the primary test split had already been opened and cannot replace the frozen model.",
+    "Feature parity is verified for a deterministic training comparison row, not for all possible uploaded date ranges.",
+    "Upload charts and interactive behavior still require human visual acceptance."
+  ]
+}

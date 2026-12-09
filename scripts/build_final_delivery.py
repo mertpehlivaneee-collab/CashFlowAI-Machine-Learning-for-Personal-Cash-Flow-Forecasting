@@ -77,6 +77,11 @@ The dashboard does not retrain a model. It reads the saved model and prediction
 artifacts in `04_Results`. Install `07_Reproduction/requirements.txt` first if
 Streamlit is not available.
 
+The experimental `Upload Transactions` page additionally uses
+`01_Application/experiments/catboost/models/catboost_cashflow.cbm` and the
+synthetic `cashflowai_sample_transactions.csv`. Do not upload real personal
+banking data.
+
 ### Main model input
 
 For the prepared global model dataset, use:
@@ -149,12 +154,14 @@ def build_final_delivery(staging: Path) -> dict:
     delivery = (staging / "CashFlowAI_Final_Delivery").resolve()
     folders = (
         "01_Application/src/cashflowai",
+        "01_Application/experiments/catboost/models",
         "02_Model_Inputs",
         "03_Trained_Model",
         "04_Results/figures",
         "04_Results/explainability",
         "04_Results/optimization",
         "04_Results/reproducibility",
+        "04_Results/additional_experiments",
         "05_Academic_Documents",
         "06_Presentation",
         "07_Reproduction/src/cashflowai",
@@ -168,6 +175,9 @@ def build_final_delivery(staging: Path) -> dict:
     inventory: list[dict] = []
     mappings = [
         (ROOT / "app.py", "01_Application/app.py"),
+        (ROOT / "upload_backend.py", "01_Application/upload_backend.py"),
+        (ROOT / "cashflowai_sample_transactions.csv", "01_Application/cashflowai_sample_transactions.csv"),
+        (ROOT / "experiments/catboost/models/catboost_cashflow.cbm", "01_Application/experiments/catboost/models/catboost_cashflow.cbm"),
         (ROOT / "run_dashboard.ps1", "01_Application/run_dashboard.ps1"),
         (V2 / "forecasting_features.parquet", "02_Model_Inputs/forecasting_features.parquet"),
         (V2 / "split_manifest.parquet", "02_Model_Inputs/split_manifest.parquet"),
@@ -204,6 +214,18 @@ def build_final_delivery(staging: Path) -> dict:
         (REPORTS / "modeling/optimization_methodology.json", "04_Results/optimization/optimization_methodology.json"),
         (REPORTS / "modeling/optimization_summary.md", "04_Results/optimization_summary.md"),
         (REPORTS / "modeling/optimization_summary.json", "04_Results/optimization_summary.json"),
+        (REPORTS / "modeling/additional_model_experiments.md", "04_Results/additional_experiments/additional_model_experiments.md"),
+        (REPORTS / "modeling/additional_model_experiments.json", "04_Results/additional_experiments/additional_model_experiments.json"),
+        (REPORTS / "data_inspection/upload_integration_summary.md", "04_Results/additional_experiments/upload_integration_summary.md"),
+        (REPORTS / "data_inspection/upload_integration_summary.json", "04_Results/additional_experiments/upload_integration_summary.json"),
+        (REPORTS / "data_inspection/upload_feature_parity.md", "04_Results/additional_experiments/upload_feature_parity.md"),
+        (REPORTS / "data_inspection/upload_feature_parity.json", "04_Results/additional_experiments/upload_feature_parity.json"),
+        (ROOT / "experiments/catboost/results/catboost_metrics.json", "04_Results/additional_experiments/catboost_metrics.json"),
+        (ROOT / "experiments/catboost/results/catboost_feature_importance.csv", "04_Results/additional_experiments/catboost_feature_importance.csv"),
+        (ROOT / "experiments/catboost/results/catboost_test_predictions.csv", "04_Results/additional_experiments/catboost_test_predictions.csv"),
+        (ROOT / "experiments/xgboost/results/xgboost_metrics.json", "04_Results/additional_experiments/xgboost_metrics.json"),
+        (ROOT / "experiments/xgboost/results/xgboost_feature_importance.csv", "04_Results/additional_experiments/xgboost_feature_importance.csv"),
+        (ROOT / "experiments/xgboost/results/xgboost_test_predictions.csv", "04_Results/additional_experiments/xgboost_test_predictions.csv"),
         (REPORTS / "modeling/feature_ablation.md", "04_Results/optimization/feature_ablation.md"),
         (REPORTS / "modeling/model_selection_decision.md", "04_Results/optimization/model_selection_decision.md"),
         (REPORTS / "modeling/model_selection_decision.json", "04_Results/optimization/model_selection_decision.json"),
@@ -252,6 +274,10 @@ def build_final_delivery(staging: Path) -> dict:
         _copy(source, delivery / "07_Reproduction/src/cashflowai" / source.name, inventory)
     for source in sorted((ROOT / "scripts").glob("*.py")):
         _copy(source, delivery / "07_Reproduction/scripts" / source.name, inventory)
+    for source in sorted((ROOT / "experiments").rglob("*")):
+        if source.is_file() and "__pycache__" not in source.parts:
+            relative = source.relative_to(ROOT / "experiments")
+            _copy(source, delivery / "07_Reproduction/experiments" / relative, inventory)
     for source in sorted((ROOT / "tests").glob("*.py")):
         _copy(source, delivery / "07_Reproduction/tests" / source.name, inventory)
     _copy(ROOT / "conftest.py", delivery / "07_Reproduction/conftest.py", inventory)

@@ -1,0 +1,12 @@
+{
+  "customer": "Parity customer 1e1355bd4c",
+  "features_compared": 20,
+  "history_week_count": 8,
+  "interpretation": "Upload features match a verified training row for the selected deterministic comparison case.",
+  "max_absolute_difference": 1.4210854715202004e-14,
+  "mismatches": {},
+  "origin_week_index": 7,
+  "schema_version": "1.0",
+  "status": "PASS",
+  "tolerance": 1e-09
+}

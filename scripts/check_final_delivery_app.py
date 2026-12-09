@@ -17,6 +17,7 @@ PAGES = (
     "Model Performance",
     "Model Explainability",
     "About and Methodology",
+    "Upload Transactions",
 )
 
 

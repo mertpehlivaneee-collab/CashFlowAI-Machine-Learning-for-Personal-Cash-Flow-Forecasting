@@ -67,8 +67,9 @@ customer-disjoint evaluation and is not evidence of future-year reliability.
 | [V2 data dictionary](docs/data/v2_data_dictionary.md) | Field definitions and model-input contract | Technical team evidence |
 | [Model pipeline](scripts/run_modeling_pipeline.py) | Baselines, grouped CV, Optuna, LightGBM, evaluation | Technical team evidence |
 | [Optimization summary](reports/modeling/optimization_summary.md) | Actual optimization and test results | Technical team evidence |
+| [Additional model experiments](reports/modeling/additional_model_experiments.md) | XGBoost and CatBoost comparisons, retained as exploratory evidence | Technical team evidence |
 | [Predictions and manifest](reports/modeling/deployment_manifest.json) | Canonical dashboard/evaluation source of truth | Technical team evidence |
-| [Dashboard](app.py) | Five-page local Streamlit application | Technical team evidence |
+| [Dashboard](app.py) | Six-page local Streamlit application with experimental CSV upload | Technical team evidence |
 | [Tests](tests) | Preprocessing, modeling, data contract and dashboard tests | Technical team evidence |
 | [Final technical report](reports/final/CashFlowAI_Final_Technical_Report.md) | Full project report and limitations | Human review required |
 | [Presentation](presentation/CashFlowAI_Group_Presentation.pptx) | Group presentation deck and speaker plan | Human review required |
@@ -83,6 +84,35 @@ customer-disjoint evaluation and is not evidence of future-year reliability.
 
 The application loads saved predictions and model manifests only. It does not
 retrain a model or require the 3.35 GB original transaction file.
+
+### Upload Transactions
+
+The dashboard includes an experimental `Upload Transactions` page. It accepts a
+transaction CSV with `customer_id` (or `client_id_fk`), `book_date`,
+`amount_eur`, and `dc_indicator`. It builds Monday-Sunday weekly features and
+uses the saved CatBoost experiment model to forecast the following week's net
+cash flow for each eligible uploaded customer.
+
+Use the synthetic example:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+Then upload `cashflowai_sample_transactions.csv`. Do not upload real personal
+banking data. Upload predictions are experimental because the CatBoost model
+uses 20 input fields rather than the 18-field primary LightGBM contract and was
+evaluated after the primary test split had already been opened.
+
+Feature parity against the original weekly feature pipeline is checked with:
+
+```powershell
+.\.venv\Scripts\python.exe -B scripts\check_upload_feature_parity.py
+```
+
+The deterministic parity check compares all 20 upload features with a verified
+training row. See
+[upload feature parity](reports/data_inspection/upload_feature_parity.md).
 
 Screenshots:
 
@@ -341,6 +371,8 @@ The modeling/evaluation pipeline is:
 
 ## Remaining work
 
+- Review the new XGBoost, CatBoost and upload experiments before final academic
+  integration
 - Team completion of manual dashboard acceptance
 - Student confirmation of team number and contribution percentages
 - Student-authored reflective reports
@@ -374,6 +406,8 @@ training.
 - `streamlit==1.67.0`
 - `plotly==7.2.0`
 - `shap==0.54.1`
+- `catboost==1.2.10`
+- `xgboost==3.4.1`
 - `python-pptx==1.0.2`
 - `python-docx==1.2.0`
 

@@ -1,7 +1,7 @@
 {
   "academic_submission_status": "HUMAN_ACTION_REQUIRED",
   "automated_test_suite": {
-    "passed": 126,
+    "passed": 139,
     "status": "PASS"
   },
   "caveats": [
@@ -75,7 +75,7 @@
       "status": "HUMAN ACTION REQUIRED"
     },
     {
-      "evidence": "126 tests passed.",
+      "evidence": "139 tests passed.",
       "name": "full_test_suite",
       "status": "PASS"
     },
@@ -120,7 +120,27 @@
       "status": "PASS"
     },
     {
-      "evidence": "The copied staging application rendered all five pages and payload checksums matched.",
+      "evidence": "XGBoost and CatBoost metrics reconcile with saved predictions; results are marked exploratory.",
+      "name": "additional_model_experiments",
+      "status": "PASS"
+    },
+    {
+      "evidence": "Synthetic CSV upload generated finite customer-level forecasts for three customers.",
+      "name": "transactions_upload",
+      "status": "PASS"
+    },
+    {
+      "evidence": "All 20 upload features matched a deterministic verified training row.",
+      "name": "upload_feature_parity",
+      "status": "PASS"
+    },
+    {
+      "evidence": "The final academic narrative has not yet integrated the new exploratory experiments.",
+      "name": "new_experiment_academic_review",
+      "status": "HUMAN ACTION REQUIRED"
+    },
+    {
+      "evidence": "The copied staging application rendered all six pages and payload checksums matched.",
       "name": "downloads_delivery",
       "status": "PASS"
     },

@@ -4,7 +4,7 @@
 
 - Technical closure: **PASS**
 - Academic submission: **HUMAN ACTION REQUIRED**
-- Automated test suite: **126 passed**
+- Automated test suite: **139 passed**
 - Independent model and optimization audit: **PASS**
 
 The software, model, evaluation, dashboard and documentation are technically
@@ -23,7 +23,7 @@ complete. This is not a claim that academic submission is complete.
 | Prediction completeness | PASS | Nine evaluated candidates each contain 70,877 test predictions |
 | Explainability | PASS | Gain/split importance and bounded SHAP sample with additivity check |
 | Automated dashboard checks | PASS | Streamlit AppTest, data contracts and numerical cross-checks pass |
-| Full test suite | PASS | 126 tests pass |
+| Full test suite | PASS | 139 tests pass |
 | Dependency environment | PASS | Python 3.14.9 and `pip check` report no broken requirements |
 | Technical reports | PASS | Actual metrics, negative results, limitations and model-selection rationale are recorded |
 | References | PASS | Sources are cited or explicitly flagged for final style checking |
@@ -31,12 +31,16 @@ complete. This is not a claim that academic submission is complete.
 | Presentation files | PASS | 14-slide PowerPoint and PDF with notes, demo script and viva guide |
 | Reflection templates | PASS | Templates exist; first-person authorship remains human work |
 | Ethical, social, legal and economic review | PASS | Discussed in report, README and dashboard limitations |
+| Additional XGBoost/CatBoost experiments | PASS | Metrics reconcile with saved predictions; results remain exploratory |
+| CSV upload and CatBoost inference | PASS | Synthetic sample inference works for three customers |
+| Upload feature parity | PASS | All 20 generated features match one deterministic verified training row |
+| Academic integration of new experiments | HUMAN ACTION REQUIRED | Final narrative must distinguish exploratory test reuse from the frozen confirmatory result |
 
 ## Delivery and repository status
 
 | Item | Status | Evidence |
 | --- | --- | --- |
-| Staged final delivery | PASS | The Python application rendered all five pages from a copied staging package |
+| Staged final delivery | PASS | The Python application rendered all six pages from a copied staging package |
 | Delivery checksums | PASS | Payload files were verified against both manifest and SHA256SUMS |
 | Git synchronization | PASS | Source/documentation checkpoint `9d7e9a6` was pushed normally to `origin/main`; closure documentation is included in the subsequent final Git checkpoint |
 | Dataset and secret exclusion | PASS | Staged-file review found no raw Parquet/archive, virtual environment, artifact store, delivery staging, secret token or private key |

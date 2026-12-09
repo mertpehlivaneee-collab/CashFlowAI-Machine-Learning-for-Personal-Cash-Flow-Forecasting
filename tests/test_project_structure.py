@@ -61,4 +61,6 @@ def test_requirements_are_pinned() -> None:
     assert "pyarrow==23.0.1" in requirements
     assert "lightgbm==4.7.0" in requirements
     assert "streamlit==1.67.0" in requirements
+    assert "catboost==1.2.10" in requirements
+    assert "xgboost==3.4.1" in requirements
     assert "pytest==9.0.2" in development_requirements

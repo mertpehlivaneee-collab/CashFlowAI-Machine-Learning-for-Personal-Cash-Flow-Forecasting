@@ -80,6 +80,9 @@ def test_dashboard_startup_and_page_navigation() -> None:
     app.query_params["page"] = "Model Performance"
     app.run()
     assert not app.exception
+    app.query_params["page"] = "Upload Transactions"
+    app.run()
+    assert not app.exception
 
 
 def test_delivery_paths_use_copied_explainability_directory(
