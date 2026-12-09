@@ -72,6 +72,8 @@ customer-disjoint evaluation and is not evidence of future-year reliability.
 | [Dashboard](app.py) | Six-page local Streamlit application with experimental CSV upload | Technical team evidence |
 | [Tests](tests) | Preprocessing, modeling, data contract and dashboard tests | Technical team evidence |
 | [Final technical report](reports/final/CashFlowAI_Final_Technical_Report.md) | Full project report and limitations | Human review required |
+| [Current state formal report](reports/final/CashFlowAI_Current_State_Formal_Report.pdf) | Concise verified results, figures and quality status | Technical team evidence |
+| [Handover integration report](reports/final/CashFlowAI_Handover_Integration_Formal_Report.pdf) | XGBoost/CatBoost, upload parity and integration findings | Technical team evidence |
 | [Presentation](presentation/CashFlowAI_Group_Presentation.pptx) | Group presentation deck and speaker plan | Human review required |
 | [Assessment compliance](docs/assessment/assessment_compliance_matrix.md) | Rubric-to-evidence mapping | Human confirmation required |
 | [Reflection templates](docs/assessment/reflection_template.md) | Student-authored reflection prompts | Human authoring required |

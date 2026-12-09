@@ -243,6 +243,8 @@ def build_final_delivery(staging: Path) -> dict:
         (FINAL_REPORTS / "CashFlowAI_Final_Technical_Report.md", "05_Academic_Documents/CashFlowAI_Final_Technical_Report.md"),
         (FINAL_REPORTS / "CashFlowAI_Final_Technical_Report.docx", "05_Academic_Documents/CashFlowAI_Final_Technical_Report.docx"),
         (FINAL_REPORTS / "CashFlowAI_Final_Technical_Report.pdf", "05_Academic_Documents/CashFlowAI_Final_Technical_Report.pdf"),
+        (FINAL_REPORTS / "CashFlowAI_Current_State_Formal_Report.pdf", "05_Academic_Documents/CashFlowAI_Current_State_Formal_Report.pdf"),
+        (FINAL_REPORTS / "CashFlowAI_Handover_Integration_Formal_Report.pdf", "05_Academic_Documents/CashFlowAI_Handover_Integration_Formal_Report.pdf"),
         (DOCS / "data/resampling_v2_methodology.md", "05_Academic_Documents/V2_Methodology.md"),
         (DOCS / "data/v2_data_dictionary.md", "05_Academic_Documents/V2_Data_Dictionary.md"),
         (DOCS / "assessment/assessment_compliance_matrix.md", "05_Academic_Documents/Assessment_Compliance_Matrix.md"),
