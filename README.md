@@ -34,6 +34,24 @@ execution evidence are documented in the modeling reports.
 GitHub repository:
 `https://github.com/mertpehlivaneee-collab/CashFlowAI-Machine-Learning-for-Personal-Cash-Flow-Forecasting`
 
+## Final delivery releases
+
+The completed primary project package is published as:
+
+- [CashFlowAI Primary Final Delivery](https://github.com/mertpehlivaneee-collab/CashFlowAI-Machine-Learning-for-Personal-Cash-Flow-Forecasting/releases/tag/v1.0-primary-final)
+
+An independent spare/alternative project was also completed for next-week
+cash-flow anomaly-risk classification. It is explicitly labeled as a spare
+branch and does not replace the primary research question:
+
+- [Spare repository](https://github.com/mertpehlivaneee-collab/CashFlowAI-Spare-Cash-Flow-Anomaly-Detection)
+- [CashFlowAI Spare Final Delivery](https://github.com/mertpehlivaneee-collab/CashFlowAI-Spare-Cash-Flow-Anomaly-Detection/releases/tag/v1.0-spare-final)
+
+The primary release contains the tuned LightGBM forecasting model, held-out
+test evidence, Streamlit dashboard, reports and presentation. The spare release
+contains a tuned non-deep-learning anomaly classifier, a separate dashboard,
+technical report and evaluation evidence.
+
 ## Team and portfolio status
 
 - Team number: **HUMAN CONFIRMATION REQUIRED**
