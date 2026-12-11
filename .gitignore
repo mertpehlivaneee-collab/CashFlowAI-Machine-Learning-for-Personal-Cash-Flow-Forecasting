@@ -70,3 +70,9 @@ reports/**/*.pickle
 # Experimental model binaries and row-level prediction exports remain local
 /experiments/**/models/
 /experiments/**/results/*_test_predictions.csv
+
+# Local research branch and release staging.
+# The spare project is published in its own repository.
+/v3/
+/problem_redesign/
+/final_packages/
